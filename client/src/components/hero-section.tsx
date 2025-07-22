@@ -18,25 +18,14 @@ export default function HeroSection() {
 
   return (
     <section id="home" className="relative h-screen flex items-center justify-center overflow-hidden hero-video-container">
-      {/* Video Background - Georgia Landmark */}
+      {/* Georgia Landmark Background */}
       <div className="absolute inset-0 w-full h-full">
-        <video 
-          autoPlay 
-          muted 
-          loop 
-          playsInline
-          className="w-full h-full object-cover"
-          poster="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
-        >
-          <source src="https://player.vimeo.com/external/502163611.hd.mp4?s=8e7b6b59e03e1e6c8e73c8b8e7b6b59e&profile_id=174" type="video/mp4" />
-          <source src="https://videos.pexels.com/video-files/5745037/5745037-hd_1920_1080_25fps.mp4" type="video/mp4" />
-          {/* Fallback image if video fails to load */}
-          <img 
-            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
-            alt="Atlanta skyline at sunset showcasing Georgia's premier real estate market" 
-            className="w-full h-full object-cover"
-          />
-        </video>
+        <div 
+          className="w-full h-full bg-cover bg-center bg-no-repeat hero-bg-animation"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')`
+          }}
+        />
         <div className="absolute inset-0 hero-video-overlay"></div>
       </div>
 
