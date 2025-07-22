@@ -70,7 +70,7 @@ export default function Navigation() {
           <div className="flex items-center space-x-4">
             <Button 
               onClick={() => scrollToSection('contact')}
-              className="hidden sm:block bg-maroon-500 hover:bg-maroon-600 text-white px-6 py-2 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105"
+              className="hidden sm:block hover:bg-maroon-600 text-white px-6 py-2 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 bg-[#95131C]"
             >
               Book Strategy Session
             </Button>
