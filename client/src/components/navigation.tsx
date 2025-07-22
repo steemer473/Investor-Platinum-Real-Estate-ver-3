@@ -1,0 +1,144 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
+
+export default function Navigation() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+    setIsMenuOpen(false);
+  };
+
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-20">
+          {/* Logo */}
+          <div className="flex items-center">
+            <img 
+              src="https://assets.cdn.filesafe.space/pATQFhaQgHyXL2GrMcQ4/media/6591e726888153c8fc4a8f8f.png" 
+              alt="Platinum Real Estate Logo" 
+              className="h-12 w-auto"
+            />
+            <div className="ml-3 hidden sm:block">
+              <h1 className="font-playfair font-semibold text-xl text-gray-900">Platinum Real Estate</h1>
+              <p className="text-sm text-maroon-500">Investment Advisory</p>
+            </div>
+          </div>
+
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center space-x-8">
+            <button 
+              onClick={() => scrollToSection('home')}
+              className="text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
+            >
+              Home
+            </button>
+            <button 
+              onClick={() => scrollToSection('services')}
+              className="text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
+            >
+              Services
+            </button>
+            <button 
+              onClick={() => scrollToSection('calculators')}
+              className="text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
+            >
+              Calculators
+            </button>
+            <button 
+              onClick={() => scrollToSection('team')}
+              className="text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
+            >
+              Team
+            </button>
+            <button 
+              onClick={() => scrollToSection('insights')}
+              className="text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
+            >
+              Market Insights
+            </button>
+            <button 
+              onClick={() => scrollToSection('contact')}
+              className="text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
+            >
+              Contact
+            </button>
+          </div>
+
+          {/* CTA Button */}
+          <div className="flex items-center space-x-4">
+            <Button 
+              onClick={() => scrollToSection('contact')}
+              className="hidden sm:block bg-maroon-500 hover:bg-maroon-600 text-white px-6 py-2 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105"
+            >
+              Book Strategy Session
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="lg:hidden p-2 rounded-md text-gray-700 hover:text-maroon-500"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </Button>
+          </div>
+        </div>
+
+        {/* Mobile Menu */}
+        {isMenuOpen && (
+          <div className="lg:hidden border-t border-gray-200/20 bg-white/95 backdrop-blur-md">
+            <div className="px-4 py-4 space-y-4">
+              <button 
+                onClick={() => scrollToSection('home')}
+                className="block text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
+              >
+                Home
+              </button>
+              <button 
+                onClick={() => scrollToSection('services')}
+                className="block text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
+              >
+                Services
+              </button>
+              <button 
+                onClick={() => scrollToSection('calculators')}
+                className="block text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
+              >
+                Calculators
+              </button>
+              <button 
+                onClick={() => scrollToSection('team')}
+                className="block text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
+              >
+                Team
+              </button>
+              <button 
+                onClick={() => scrollToSection('insights')}
+                className="block text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
+              >
+                Market Insights
+              </button>
+              <button 
+                onClick={() => scrollToSection('contact')}
+                className="block text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
+              >
+                Contact
+              </button>
+              <Button 
+                onClick={() => scrollToSection('contact')}
+                className="w-full bg-maroon-500 hover:bg-maroon-600 text-white"
+              >
+                Book Strategy Session
+              </Button>
+            </div>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+}

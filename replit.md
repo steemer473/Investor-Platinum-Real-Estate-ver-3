@@ -1,0 +1,117 @@
+# Real Estate Investor Website Rebuild with Go HighLevel CRM Integration
+
+## Overview
+
+This is a comprehensive real estate investment advisory website built with modern web technologies. The application serves high-net-worth property investors with a premium, interactive experience featuring lead capture integration, investment calculators, and CRM connectivity through Go HighLevel.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Routing**: Wouter for lightweight client-side routing
+- **Styling**: Tailwind CSS with shadcn/ui component library
+- **UI Components**: Comprehensive shadcn/ui component system with Radix UI primitives
+- **State Management**: TanStack Query (React Query) for server state management
+- **Forms**: React Hook Form with Zod validation
+- **Build Tool**: Vite with hot module replacement
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js server
+- **Database**: PostgreSQL with Drizzle ORM
+- **Database Provider**: Neon Database (@neondatabase/serverless)
+- **API**: RESTful endpoints for lead capture and contact management
+- **Session Management**: Built-in Express session handling
+- **Development**: Custom Vite integration for full-stack development
+
+### Database Design
+The application uses a PostgreSQL database with three main tables:
+- **Users**: Basic user authentication (username/password)
+- **Leads**: Property investor lead capture (first name, last name, phone, email)
+- **Contacts**: Contact form submissions with service inquiries
+
+## Key Components
+
+### Interactive Features
+- **Lead Capture Forms**: Property investor lead generation with validation
+- **Investment Calculators**: ROI and 1031 exchange savings calculators
+- **Contact Management**: Service inquiry forms with categorization
+- **Responsive Design**: Mobile-first approach with Tailwind CSS
+
+### Page Structure
+- **Homepage**: Hero section, services overview, calculators, lead capture
+- **Navigation**: Smooth scrolling single-page application
+- **Services**: Detailed investment services breakdown
+- **Team**: Professional team showcase
+- **Market Insights**: Real estate market data presentation
+- **Contact**: Multi-purpose contact and consultation booking
+
+### Component Architecture
+- **UI Components**: Reusable shadcn/ui components (buttons, cards, forms, dialogs)
+- **Layout Components**: Navigation, hero, sections, footer
+- **Interactive Components**: Calculators, forms, animations
+- **Form Handling**: React Hook Form with Zod schema validation
+
+## Data Flow
+
+### Lead Capture Flow
+1. User fills out property investor lead form
+2. Client-side validation using Zod schemas
+3. Form data submitted to `/api/leads` endpoint
+4. Server validates and stores lead in PostgreSQL
+5. Success/error feedback via toast notifications
+
+### Contact Form Flow
+1. User submits contact form with service inquiry
+2. Data validated against contact schema
+3. Submission to `/api/contacts` endpoint
+4. Database storage with service categorization
+5. Confirmation feedback to user
+
+### Calculator Flow
+1. Real-time client-side calculations for ROI and 1031 exchanges
+2. Instant results display without server requests
+3. Form state management for calculator inputs
+
+## External Dependencies
+
+### Core Dependencies
+- **React Ecosystem**: React 18, React DOM, TypeScript support
+- **Database**: Drizzle ORM, Neon Database connector, PostgreSQL
+- **UI Framework**: Tailwind CSS, Radix UI primitives, shadcn/ui components
+- **Form Handling**: React Hook Form, Zod validation, hookform resolvers
+- **State Management**: TanStack Query for server state
+- **Development**: Vite, ESBuild, TypeScript compiler
+
+### CRM Integration Ready
+- **Go HighLevel**: Prepared for embedded form integration
+- **Lead Management**: Database schema supports CRM data sync
+- **Contact Tracking**: Structured data for external CRM systems
+
+## Deployment Strategy
+
+### Build Process
+- **Frontend**: Vite builds React application to `dist/public`
+- **Backend**: ESBuild compiles Express server to `dist/index.js`
+- **Database**: Drizzle migrations handle schema changes
+- **Static Assets**: Served through Express in production
+
+### Environment Configuration
+- **Development**: `npm run dev` - runs server with Vite middleware
+- **Production**: `npm run build && npm start` - builds and serves optimized bundle
+- **Database**: Environment variable `DATABASE_URL` for PostgreSQL connection
+
+### Hosting Requirements
+- Node.js runtime environment
+- PostgreSQL database (configured for Neon Database)
+- Environment variables for database connection
+- Static file serving capability for React frontend
+
+### Database Management
+- **Schema**: Defined in `shared/schema.ts` with Drizzle ORM
+- **Migrations**: Generated in `./migrations` directory
+- **Deployment**: `npm run db:push` applies schema changes
+- **Connection**: Uses connection pooling through Neon serverless driver
