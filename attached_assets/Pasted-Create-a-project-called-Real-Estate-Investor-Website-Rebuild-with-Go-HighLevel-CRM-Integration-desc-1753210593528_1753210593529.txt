@@ -1,0 +1,344 @@
+Create a project called Real Estate Investor Website Rebuild with Go HighLevel CRM Integration, description: Create a comprehensive project specification for rebuilding a real estate investor website with modern interactive features and Go HighLevel CRM integration.
+
+PROJECT OVERVIEW:
+- Real estate investment advisory firm website rebuild
+- Target: High-net-worth property investors
+- Current content: Investment advisory, 1031 exchanges, property management, 30+ years experience
+- Goal: Premium, interactive experience with lead capture integration
+
+TECH STACK:
+- Framework: Next.js 15+ with App Router
+- Language: TypeScript
+- Styling: Tailwind CSS + shadcn/ui components
+- Animations: Framer Motion + GSAP + Lenis smooth scrolling
+- Forms: React Hook Form + Zod validation
+- Icons: Lucide React
+- Deployment: Vercel
+- CRM Integration: Go HighLevel embedded forms
+
+REQUIRED PAGES:
+1. Homepage (hero, services overview, team preview, market insights)
+2. Investment Services (detailed service breakdown)
+3. 1031 Exchange Calculator (interactive tool)
+4. Team & Credentials (team showcase with certifications)
+5. Market Insights (data dashboard)
+6. Contact & Consultation Booking
+
+INTERACTIVE FEATURES NEEDED:
+- Video background hero section with parallax text overlays
+- ROI calculator with real-time results
+- 1031 exchange savings visualizer
+- Animated statistics counters
+- Scroll-triggered reveal animations
+- Team member cards with hover effects
+- Market data charts and graphs
+- Smooth scrolling between sections
+- Interactive property comparison tools
+
+ANIMATION REQUIREMENTS:
+- Parallax backgrounds on hero sections
+- Staggered text reveals on scroll
+- Hover animations for cards and buttons
+- Counter animations for statistics
+- Smooth page transitions
+- Loading animations for calculators
+- Form validation feedback animations
+
+COMPONENT ARCHITECTURE NEEDS:
+- Reusable UI components (buttons, cards, forms)
+- Layout components (header, footer, sections)
+- Interactive components (calculators, charts, animations)
+- Integration components (GHL forms, tracking)
+- Animation wrapper components
+
+GHL TECHNICAL INTEGRATION:
+
+FORM INTEGRATION COMPONENTS:
+- GHLFormEmbed: Dynamic form loading component with script injection
+- FormValidator: Real-time validation wrapper for GHL forms
+- LeadTracker: Conversion tracking and analytics component
+- WebhookHandler: API response management and error handling
+
+CALCULATOR INTEGRATION FLOW:
+- CalculatorResults → GHL lead creation pipeline
+- FormData mapping and transformation utilities
+- Success state management with redirect handling
+- Error handling with user feedback systems
+
+TECHNICAL INTEGRATION REQUIREMENTS:
+- Dynamic script injection for GHL widgets and tracking
+- Form field data mapping to GHL CRM fields
+- Cross-origin request handling and CORS configuration
+- Event tracking for form interactions and conversions
+- Webhook endpoint creation for bi-directional data flow
+
+API INTEGRATION PATTERNS:
+- RESTful API calls to GHL endpoints with authentication
+- Token management and refresh logic
+- Rate limiting and error retry mechanisms
+- Data sanitization and validation before GHL submission
+- Real-time form submission status feedback
+
+LEAD CAPTURE TECHNICAL FLOW:
+- Calculator completion triggers → GHL webhook
+- Newsletter signup → GHL contact creation
+- Consultation booking → GHL calendar integration
+- Contact form submissions → GHL pipeline automation
+- Analytics tracking → conversion pixel firing
+
+PERFORMANCE REQUIREMENTS:
+- Mobile-first responsive design
+- Fast loading with image optimization
+- SEO optimized structure
+- Accessibility compliant (WCAG 2.1)
+- Cross-browser compatibility
+- Core Web Vitals optimization
+
+INTEGRATION TESTING REQUIREMENTS:
+- GHL form submission testing
+- Webhook response validation
+- Error handling simulation
+- Cross-device form functionality
+- Analytics tracking verification
+
+Please create a detailed component hierarchy, file structure, development roadmap, and technical specifications for implementing these features with proper GHL integration patterns., refer to the following documentation:
+
+# Unified Project Documentation
+
+## Project Requirements Document
+
+### 1. Project Overview
+
+We are rebuilding a real estate investment advisory firm’s website to give high-net-worth property investors a modern, premium experience. The new site will showcase the firm’s 30+ years of expertise in services like investment advisory, 1031 exchanges, and property management. It will use interactive tools and rich animations to engage visitors and make complex calculations easy.
+
+The main goal is to boost lead capture by integrating all forms, calculators, and consultation bookings with the GoHighLevel CRM. Success will be measured by increased lead submissions, lower bounce rates, and faster page interactions. This rebuild aims to establish a more trustworthy, up-to-date presence that converts casual visitors into booked consultations and long-term clients.
+
+### 2. In-Scope vs. Out-of-Scope
+
+**In-Scope**
+
+*   Rebuild on Next.js (App Router) with TypeScript
+*   Responsive homepage with video background, parallax text, and sticky header
+*   Investment Services detail page
+*   Interactive 1031 Exchange Calculator with real-time charts
+*   ROI Calculator showing cash-on-cash and total return
+*   Team & Credentials page with hover animations
+*   Market Insights dashboard with filterable, real-time charts
+*   Property Comparison tool using IDXBroker data
+*   Contact & Consultation Booking via embedded GoHighLevel forms and calendar
+*   GoHighLevel CRM integration for all lead flows (forms, calculators, bookings)
+*   Animations: parallax, staggered reveals, hover effects, statistic counters
+*   Data visualizations via D3.js or Recharts
+*   Content management via GoHighLevel Website Builder (optional headless CMS later)
+*   Google Analytics, Facebook Pixel, Google Tag Manager setup
+*   Deployment on Vercel with performance optimizations
+
+**Out-of-Scope**
+
+*   Multi-language or right-to-left text support
+*   Public user accounts or member dashboards
+*   Payment or e-commerce functionality
+*   Offline/desktop application versions
+*   Advanced AI features or chatbots
+*   In-depth SEO beyond basic best practices
+
+### 3. User Flow
+
+A visitor lands on the homepage through a search engine, ad link, or referral. They are greeted by a full-screen video hero with parallax text and a clear call-to-action in the sticky header. Scrolling down, they see animated stats and service overviews. At any point, they can click navigation links or CTA buttons to explore services, use calculators, browse team profiles, or view market insights.
+
+When the visitor opens a calculator, a brief loading animation appears before the interactive form is displayed. They fill in values, see instant chart updates, and submit. A modal confirmation pops up, their data is sent to GoHighLevel, and they get a follow-up email. If they choose to book a consultation, an embedded calendar lets them pick a slot, confirm in-page, and triggers a CRM pipeline entry. Throughout, smooth page transitions and clear feedback guide them toward becoming a qualified lead.
+
+### 4. Core Features
+
+*   **Homepage**: Full-screen video hero, parallax text overlays, scroll prompt, sticky header with CTA.
+*   **Investment Services**: Detailed breakdown of advisory, 1031 exchanges, and property management.
+*   **1031 Exchange Calculator**: Inputs for property values, improvements, holding period; dynamic tax-savings visualizer.
+*   **ROI Calculator**: Fields for investment, rental income, expenses, appreciation; charts and counters for net gain and ROI.
+*   **Team & Credentials**: Responsive grid of advisor cards, hover reveals certifications and LinkedIn links.
+*   **Market Insights**: Filterable charts for price trends, rental yields, demand indicators from a third-party API.
+*   **Property Comparison**: Side-by-side view of price, sqft, ROI, location, bedrooms; manual entry or IDXBroker selection.
+*   **Contact & Consultation Booking**: Embedded GoHighLevel forms and calendar widget, modal confirmation, follow-up email.
+*   **GoHighLevel CRM Integration**: Dynamic script injection, field mapping, webhook handling, conversion tracking.
+*   **Rich Animations**: Parallax, staggered reveals, hover effects, loading states, smooth scroll.
+*   **Data Visualization**: Interactive charts using D3.js or Recharts.
+*   **Content Management**: headless CMS for structured data. Optional GoHighLevel Website Builder for editable copy, optional
+
+### 5. Tech Stack & Tools
+
+*   **Next.js 15+ (App Router)** with TypeScript for fast, SEO-friendly pages.
+*   **Tailwind CSS** + **shadcn/ui** for utility-first styling and component consistency.
+*   **Framer Motion**, **GSAP**, **Lenis** for animations and smooth scrolling.
+*   **React Hook Form** + **Zod** for form management and schema validation.
+*   **Lucide React** for open-source icons.
+*   **D3.js** or **Recharts** for data charts and graphs.
+*   **Vercel** for hosting, serverless functions, and CI/CD.
+*   **GoHighLevel CRM & Website Builder** for forms, calendar, lead pipelines, and content edits (optional).
+*   **Google Analytics**, **Facebook Pixel**, **Google Tag Manager** for tracking.
+*   **IDXBroker API** for property data in comparisons.
+*   **Third-party Market Data API** and **Supabase** for caching real-time metrics.
+*   **Replit** as the collaborative development environment.
+
+### 6. Non-Functional Requirements
+
+*   Mobile-first, responsive design.
+*   Fast initial load and sub-one-second calculator responses.
+*   Smooth animations at 60fps on modern devices.
+*   SEO-friendly structure and metadata.
+*   WCAG 2.1 accessibility compliance.
+*   HTTPS everywhere with secure headers.
+*   CORS configured for all API routes.
+*   Cross-browser compatibility (Chrome, Safari, Edge, Firefox).
+*   Core Web Vitals targets (LCP < 2.5s, FID < 100ms, CLS < 0.1).
+
+### 7. Constraints & Assumptions
+
+*   No public user accounts; all interactions use embedded forms.
+*   Content edits are done via GoHighLevel Website Builder.
+*   Market data is subject to third-party API rate limits.
+*   Project delivers in English only.
+*   IDXBroker is the sole source for property listings.
+*   GHL scripts load asynchronously and may require careful injection.
+
+### 8. Known Issues & Potential Pitfalls
+
+*   Dynamic GHL script injection can conflict with React hydration. Mitigate by loading in `useEffect` or via SSR-safe wrappers.
+*   Heavy animations and charts may slow older devices. Use code splitting, lazy loading, and throttle scroll events.
+*   API rate limits on market data and IDXBroker may cause failures. Implement caching, retries, and graceful fallbacks.
+*   Cross-origin errors if CORS headers are missing. Ensure serverless functions set proper CORS policies.
+*   Large datasets in charts can lag. Limit data points and virtualize if needed.
+
+## App Flow Document
+
+### Onboarding and Sign-In/Sign-Up
+
+Visitors reach the site through search engines, marketing links, or direct URL. There is no on-site sign-up or login for regular users—everything is publicly accessible. To ask questions or book a meeting, users fill out an embedded GoHighLevel form or open the calendar widget. Subscription preferences are handled via links in confirmation emails, and any password recovery flows are managed by GoHighLevel itself.
+
+### Main Dashboard or Home Page
+
+Once on the site, users land on a homepage featuring a full-screen video background with parallax text overlays. A sticky header contains links to Services, Calculators, Team, Market Insights, Comparison, and Contact. Scrolling down reveals animated statistic counters, service cards with hover effects, and clear call-to-action buttons inviting users to explore deeper or submit a form.
+
+### Detailed Feature Flows and Page Transitions
+
+Clicking an overview card or header link smoothly transitions to the target page. On the 1031 Exchange Calculator page, a loading animation appears before the form fields show up with real-time validation. Users enter values, watch charts update instantly, and submit to see a modal confirmation. The ROI tool follows a similar flow, locking inputs after confirmation and firing CRM tracking. On the Team & Credentials page, advisor cards animate on scroll and reveal additional details on hover. The Market Insights page lets users filter data in place—charts redraw without full page reloads. The Comparison page updates its grid instantly as users pick or type property details. At any time, clicking the Contact or Book Consultation link launches an embedded calendar widget, allowing in-page booking.
+
+### Settings and Account Management
+
+There is no user account area on the public site. Users manage email subscription preferences through links in their confirmation emails. Any changes to personal details or booked appointments are made via follow-up emails or by logging into GoHighLevel’s portal if they already have access.
+
+### Error States and Alternate Paths
+
+If a calculator input is invalid, inline error messages prevent submission and guide users to fix the field. If the market data API fails, a friendly message prompts a retry. Should the GoHighLevel script not load, the form area displays fallback text and a link to a static contact page. In loss of connectivity, a banner alerts users, and their form inputs are preserved for resubmission.
+
+### Conclusion and Overall App Journey
+
+Visitors start on the animated, interactive homepage, dive into detailed pages for services or tools, complete calculators for instant insights, and then submit forms or book consultations—all without confusing redirects. The journey is guided by clear animations, modals, and feedback that turn casual browsing into qualified lead capture.
+
+## Tech Stack Document
+
+### Frontend Technologies
+
+*   **Next.js 15+ (App Router)**: Server-side rendering, static generation, file-based routing.
+*   **TypeScript**: Type safety and clearer code.
+*   **Tailwind CSS** + **shadcn/ui**: Utility-first styling and prebuilt UI elements.
+*   **Framer Motion**, **GSAP**, **Lenis**: Rich animations, parallax effects, smooth scrolling.
+*   **React Hook Form** + **Zod**: Efficient form state and schema validation.
+*   **Lucide React**: Consistent icon set.
+*   **D3.js** or **Recharts**: Flexible, interactive data visualizations.
+
+### Backend Technologies
+
+*   **GoHighLevel CRM & Website Builder**: Forms, calendar, lead pipelines, basic CMS.
+*   **Next.js API Routes**: Serverless functions for webhooks, data mapping, and integrations.
+*   **Supabase**: Optional caching layer for market data.
+*   **IDXBroker API**: Real-time property listings for comparison.
+*   **Third-Party Market Data API**: Real-time metrics for charts.
+
+### Infrastructure and Deployment
+
+*   **Vercel**: Hosting, automatic builds, preview environments.
+*   **Git (GitHub/GitLab)**: Version control.
+*   **CI/CD Pipelines**: Automated linting, testing, and deployments via Vercel.
+*   **Environment Variables**: Managed securely in Vercel’s dashboard.
+*   **Monitoring & Analytics**: Vercel Analytics, Sentry (optional).
+
+### Third-Party Integrations
+
+*   **GoHighLevel**: Embedded forms, calendar booking, CRM workflows.
+*   **Google Analytics**: User behavior tracking.
+*   **Facebook Pixel**: Conversion tracking and retargeting.
+*   **Google Tag Manager**: Centralized script management.
+*   **IDXBroker API**: Property data for comparison tool.
+*   **Market Data API**: Live trends and investment metrics.
+
+### Security and Performance Considerations
+
+*   HTTPS enforced with secure headers (CSP, HSTS).
+*   Input sanitization and server-side validation via Zod.
+*   CORS configured on API routes.
+*   Code splitting and lazy loading for large libraries.
+*   Image optimization with Next/Image.
+*   WCAG 2.1 accessibility standards followed.
+
+### Conclusion and Overall Tech Stack Summary
+
+This stack pairs a modern React framework (Next.js) with TypeScript for safety, Tailwind CSS for rapid styling, and a suite of animation and data-viz libraries for an engaging experience. GoHighLevel handles all forms and booking, while Vercel deployment ensures fast, reliable delivery. Third-party APIs and analytic tools round out a solution designed for performance, scalability, and strong lead capture.
+
+## Frontend Guidelines Document
+
+### Frontend Architecture
+
+We use Next.js’s App Router to build a modular, component-based architecture. Each page is composed of layout, UI, and feature modules. The root layout handles global elements like the header and footer, while nested layouts wrap related pages (e.g., calculators). This approach promotes code reuse, easy testing, and straightforward scaling.
+
+### Design Principles
+
+Our focus is on clarity and engagement. We use clear visual hierarchy so users can scan content, and animations to guide focus without distraction. All UI elements follow accessible patterns—proper contrasts, keyboard navigation, and focus states. Responsiveness is key: the design adapts smoothly from mobile to desktop.
+
+### Styling and Theming
+
+Tailwind CSS provides utility classes for consistent, low-abstraction styling. shadcn/ui adds prebuilt, accessible components. We apply the branding’s primary and secondary colors via CSS variables. A subtle glassmorphism effect appears in interactive cards, balanced by flat backgrounds elsewhere. A web-safe font family is chosen for readability.
+
+### Component Structure
+
+Components live under `src/components` organized by feature (e.g., `/calculators`, `/charts`, `/forms`) with shared elements in `/common`. Each component folder has its own SCSS or CSS-in-JS file if needed. Animation wrappers and GHL integration helpers live in `/utils` so they can be applied universally.
+
+### State Management
+
+Local state uses React `useState` or React Hook Form for inputs. Shared UI state (like calculator results) uses React Context or Zustand for simplicity. Server data is fetched with React Query for caching, auto-retry, and built-in loading/error states.
+
+### Routing and Navigation
+
+We leverage Next.js’s file-based routing in the `app/` directory. The main layout file includes the navbar and footer. Each page folder contains a `page.tsx` and any nested layouts or templates. Navigation links use Next’s `<Link>` for prefetching and seamless transitions.
+
+### Performance Optimization
+
+We split code by page and lazy-load heavy libraries (charts, animations). Images use Next/Image with automatic resizing and formats. Animations are throttled and paired with requestAnimationFrame for smooth 60fps performance. SSR or SSG is used for critical content to improve initial load times.
+
+### Testing and Quality Assurance
+
+Unit tests with Jest and React Testing Library cover core components. Cypress end-to-end tests simulate user journeys like running calculators or submitting forms. Linting (ESLint) and formatting (Prettier) run on every commit, ensuring consistent code quality.
+
+### Conclusion and Overall Frontend Summary
+
+These guidelines ensure our frontend is modular, maintainable, and performant. By combining Next.js’s routing, Tailwind’s utility classes, and robust testing, we deliver an interactive, accessible, and scalable experience aligned with project goals.
+
+## Implementation Plan
+
+1.  Initialize the Next.js 15+ project with TypeScript, Tailwind CSS, and shadcn/ui.
+2.  Set up project theming using the firm’s branding colors, fonts, and logo.
+3.  Build global layout files (header, footer, root and nested layouts).
+4.  Create the homepage: video hero, parallax text, scroll animations, service cards.
+5.  Develop form components with React Hook Form and Zod validation.
+6.  Implement the 1031 Exchange Calculator with D3.js/Recharts visualizer.
+7.  Build the ROI Calculator with real-time counter animations (GSAP).
+8.  Add Investment Services, Team & Credentials, Market Insights, and Comparison pages.
+9.  Integrate GoHighLevel forms and calendar via dynamic script injection and API routes.
+10. Connect IDXBroker and market data APIs, cache with Supabase or React Query.
+11. Implement Google Analytics, Facebook Pixel, and Google Tag Manager.
+12. Wrap pages and elements with Framer Motion and Lenis scroll.
+13. Write tests: unit tests for components, integration for forms, E2E for main flows.
+14. Optimize performance: code splitting, lazy loading, image optimization.
+15. Deploy to Vercel, set environment variables, and configure CI/CD.
+16. Conduct an accessibility audit, fix any WCAG 2.1 issues.
+17. Perform final QA, monitor analytics, and iterate on feedback.
+
+This unified document serves as the definitive guide for the AI model and development team to implement a cohesive, interactive, and high-performing real estate investor website.
