@@ -15,7 +15,7 @@
   --card-foreground: hsl(20, 14.3%, 4.1%);
   --border: hsl(20, 5.9%, 90%);
   --input: hsl(20, 5.9%, 90%);
-  --primary: hsl(0, 77%, 25%);
+  --primary: hsl(350, 73%, 33%);
   --primary-foreground: hsl(0, 0%, 98%);
   --secondary: hsl(60, 4.8%, 95.9%);
   --secondary-foreground: hsl(24, 9.8%, 10%);
@@ -26,17 +26,17 @@
   --ring: hsl(20, 14.3%, 4.1%);
   --radius: 0.5rem;
   
-  /* Maroon color palette */
-  --maroon-50: hsl(0, 46%, 97%);
-  --maroon-100: hsl(0, 41%, 91%);
-  --maroon-200: hsl(0, 43%, 84%);
-  --maroon-300: hsl(0, 43%, 70%);
-  --maroon-400: hsl(0, 50%, 56%);
-  --maroon-500: hsl(0, 77%, 25%);
-  --maroon-600: hsl(0, 82%, 21%);
-  --maroon-700: hsl(0, 82%, 17%);
-  --maroon-800: hsl(0, 81%, 13%);
-  --maroon-900: hsl(0, 77%, 11%);
+  /* Maroon color palette - #95131C */
+  --maroon-50: hsl(350, 73%, 97%);
+  --maroon-100: hsl(350, 73%, 90%);
+  --maroon-200: hsl(350, 73%, 80%);
+  --maroon-300: hsl(350, 73%, 70%);
+  --maroon-400: hsl(350, 73%, 50%);
+  --maroon-500: hsl(350, 73%, 33%);
+  --maroon-600: hsl(350, 73%, 28%);
+  --maroon-700: hsl(350, 73%, 23%);
+  --maroon-800: hsl(350, 73%, 18%);
+  --maroon-900: hsl(350, 73%, 13%);
 }
 
 .dark {
@@ -50,7 +50,7 @@
   --card-foreground: hsl(0, 0%, 98%);
   --border: hsl(240, 3.7%, 15.9%);
   --input: hsl(240, 3.7%, 15.9%);
-  --primary: hsl(0, 77%, 25%);
+  --primary: hsl(350, 73%, 33%);
   --primary-foreground: hsl(0, 0%, 98%);
   --secondary: hsl(240, 3.7%, 15.9%);
   --secondary-foreground: hsl(0, 0%, 98%);
