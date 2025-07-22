@@ -89,7 +89,7 @@ export default function ContactSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Form */}
-          <div className="bg-gray-50 rounded-2xl p-8">
+          <div className="bg-maroon-50 rounded-2xl p-8 border border-maroon-200">
             <h3 className="font-playfair text-2xl font-semibold text-gray-900 mb-6">Get in Touch</h3>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -214,7 +214,7 @@ export default function ContactSection() {
             </div>
 
             {/* Office Hours */}
-            <div className="bg-gray-50 rounded-xl p-6">
+            <div className="bg-maroon-50 rounded-xl p-6 border border-maroon-200">
               <h4 className="font-semibold text-gray-900 mb-4">Office Hours</h4>
               <div className="space-y-2 text-gray-600">
                 <div className="flex justify-between">

@@ -38,7 +38,7 @@ export default function MarketInsightsSection() {
         {/* Market Data Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
           {marketData.map((data, index) => (
-            <div key={index} className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <div key={index} className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-maroon-100 hover:border-maroon-300">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold text-gray-900">{data.title}</h3>
                 <span className={`text-sm font-medium ${data.trendColor}`}>{data.trend}</span>
@@ -50,7 +50,7 @@ export default function MarketInsightsSection() {
         </div>
 
         {/* Chart Section */}
-        <div className="bg-white rounded-2xl p-8 shadow-lg">
+        <div className="bg-white rounded-2xl p-8 shadow-lg border border-maroon-100">
           <img 
             src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=400"
             alt="Investment performance charts and analytics showing Georgia market trends"

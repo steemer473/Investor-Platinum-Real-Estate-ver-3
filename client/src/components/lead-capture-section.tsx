@@ -71,7 +71,7 @@ export default function LeadCaptureSection() {
         </p>
 
         {/* Lead Capture Form */}
-        <div className="bg-white rounded-2xl p-8 shadow-2xl max-w-2xl mx-auto">
+        <div className="bg-white rounded-2xl p-8 shadow-2xl max-w-2xl mx-auto border border-maroon-200">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>

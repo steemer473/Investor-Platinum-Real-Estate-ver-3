@@ -98,7 +98,7 @@ export default function ServicesSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
           {services.map((service, index) => (
-            <div key={index} className="bg-gray-50 rounded-2xl p-8 hover:shadow-xl transition-all duration-300 group">
+            <div key={index} className="bg-gray-50 rounded-2xl p-8 hover:shadow-xl transition-all duration-300 group border border-maroon-100 hover:border-maroon-300">
               <img 
                 src={service.image}
                 alt={`${service.title} consultation`}

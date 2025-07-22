@@ -65,7 +65,7 @@ export default function CalculatorsSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* 1031 Exchange Calculator */}
-          <Card className="shadow-xl">
+          <Card className="shadow-xl border-maroon-200">
             <CardHeader>
               <CardTitle className="font-playfair text-2xl font-semibold text-gray-900 text-center">
                 1031 Exchange Tax Savings Calculator
@@ -135,7 +135,7 @@ export default function CalculatorsSection() {
           </Card>
 
           {/* ROI Calculator */}
-          <Card className="shadow-xl">
+          <Card className="shadow-xl border-maroon-200">
             <CardHeader>
               <CardTitle className="font-playfair text-2xl font-semibold text-gray-900 text-center">
                 Investment ROI Calculator

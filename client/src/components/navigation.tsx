@@ -14,7 +14,7 @@ export default function Navigation() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/20">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-maroon-200/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
@@ -24,10 +24,6 @@ export default function Navigation() {
               alt="Platinum Real Estate Logo" 
               className="h-12 w-auto"
             />
-            <div className="ml-3 hidden sm:block">
-              <h1 className="font-playfair font-semibold text-xl text-gray-900">Platinum Real Estate</h1>
-              <p className="text-sm text-maroon-500">Investment Advisory</p>
-            </div>
           </div>
 
           {/* Desktop Navigation */}
@@ -91,7 +87,7 @@ export default function Navigation() {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="lg:hidden border-t border-gray-200/20 bg-white/95 backdrop-blur-md">
+          <div className="lg:hidden border-t border-maroon-200/30 bg-white/95 backdrop-blur-md">
             <div className="px-4 py-4 space-y-4">
               <button 
                 onClick={() => scrollToSection('home')}

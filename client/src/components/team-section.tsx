@@ -73,7 +73,7 @@ export default function TeamSection() {
         </div>
 
         {/* Team Specializations */}
-        <div className="mt-16 bg-gray-50 rounded-2xl p-8">
+        <div className="mt-16 bg-maroon-50 rounded-2xl p-8 border border-maroon-200">
           <h3 className="font-playfair text-2xl font-semibold text-gray-900 mb-6 text-center">Our Team Specializes In:</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-3">
