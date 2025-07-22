@@ -1,0 +1,28 @@
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Refused to apply style from '<URL>' because its MIME type ('application/javascript') is not a supported stylesheet MIME type, and strict MIME checking is enabled.
+Refused to apply style from '<URL>' because its MIME type ('application/javascript') is not a supported stylesheet MIME type, and strict MIME checking is enabled.
+Refused to apply style from '<URL>' because its MIME type ('application/javascript') is not a supported stylesheet MIME type, and strict MIME checking is enabled.
+Refused to apply style from '<URL>' because its MIME type ('application/javascript') is not a supported stylesheet MIME type, and strict MIME checking is enabled.
+Refused to apply style from '<URL>' because its MIME type ('application/javascript') is not a supported stylesheet MIME type, and strict MIME checking is enabled.
+about:srcdoc:6 Refused to apply style from 'https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js' because its MIME type ('application/javascript') is not a supported stylesheet MIME type, and strict MIME checking is enabled.
+about:srcdoc:1 Refused to apply style from 'https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js' because its MIME type ('application/javascript') is not a supported stylesheet MIME type, and strict MIME checking is enabled.
+about:srcdoc:1 Refused to apply style from 'https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js' because its MIME type ('application/javascript') is not a supported stylesheet MIME type, and strict MIME checking is enabled.
+about:srcdoc:1 Refused to apply style from 'https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js' because its MIME type ('application/javascript') is not a supported stylesheet MIME type, and strict MIME checking is enabled.
+about:srcdoc:1 Refused to apply style from 'https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js' because its MIME type ('application/javascript') is not a supported stylesheet MIME type, and strict MIME checking is enabled.
