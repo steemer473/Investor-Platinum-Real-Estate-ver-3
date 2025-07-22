@@ -118,7 +118,7 @@ export default function LeadCaptureSection() {
             <Button
               type="submit"
               disabled={submitLead.isPending}
-              className="w-full bg-maroon-500 hover:bg-maroon-600 text-white py-4 px-8 text-lg font-semibold transition-colors duration-200"
+              className="w-full bg-maroon-500 hover:bg-maroon-600 text-white py-4 px-8 text-lg font-semibold transition-colors duration-200 border-2 border-maroon-500 hover:border-maroon-600 shadow-lg hover:shadow-xl"
             >
               {submitLead.isPending ? "Submitting..." : "I'm Ready to Build Wealth & Receive the Property List!"}
             </Button>

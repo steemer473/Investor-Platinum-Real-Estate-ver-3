@@ -171,7 +171,7 @@ export default function ContactSection() {
               <Button
                 type="submit"
                 disabled={submitContact.isPending}
-                className="w-full bg-maroon-500 hover:bg-maroon-600 text-white py-4 px-6 font-semibold transition-colors duration-200"
+                className="w-full bg-maroon-500 hover:bg-maroon-600 text-white py-4 px-6 font-semibold transition-colors duration-200 border-2 border-maroon-500 hover:border-maroon-600 shadow-lg hover:shadow-xl"
               >
                 {submitContact.isPending ? "Sending..." : "Schedule My Strategy Session"}
               </Button>
@@ -184,7 +184,7 @@ export default function ContactSection() {
               <h3 className="font-playfair text-2xl font-semibold text-gray-900 mb-6">Contact Information</h3>
               <div className="space-y-4">
                 <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-maroon-100 rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-maroon-100 rounded-full flex items-center justify-center border-2 border-maroon-200">
                     <Phone className="h-6 w-6 text-maroon-500" />
                   </div>
                   <div>
@@ -193,7 +193,7 @@ export default function ContactSection() {
                   </div>
                 </div>
                 <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-maroon-100 rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-maroon-100 rounded-full flex items-center justify-center border-2 border-maroon-200">
                     <Mail className="h-6 w-6 text-maroon-500" />
                   </div>
                   <div>
@@ -202,7 +202,7 @@ export default function ContactSection() {
                   </div>
                 </div>
                 <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-maroon-100 rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-maroon-100 rounded-full flex items-center justify-center border-2 border-maroon-200">
                     <MapPin className="h-6 w-6 text-maroon-500" />
                   </div>
                   <div>

@@ -91,7 +91,7 @@ export default function Navigation() {
             <div className="px-4 py-4 space-y-4">
               <button 
                 onClick={() => scrollToSection('home')}
-                className="block text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
+                className="block text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium border-l-2 border-transparent hover:border-maroon-500 pl-3 py-2"
               >
                 Home
               </button>

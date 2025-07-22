@@ -118,7 +118,7 @@ export default function ServicesSection() {
               <Button 
                 onClick={scrollToContact}
                 variant="ghost"
-                className="text-maroon-500 font-semibold hover:text-maroon-600 transition-colors duration-200 group-hover:translate-x-1 transform p-0"
+                className="text-maroon-500 font-semibold hover:text-maroon-600 transition-colors duration-200 group-hover:translate-x-1 transform p-0 border-b-2 border-transparent hover:border-maroon-500"
               >
                 Learn More →
               </Button>

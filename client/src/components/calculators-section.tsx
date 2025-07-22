@@ -116,7 +116,7 @@ export default function CalculatorsSection() {
               
               <Button 
                 onClick={calculateExchangeSavings}
-                className="w-full bg-maroon-500 hover:bg-maroon-600 text-white py-4 px-6 font-semibold transition-colors duration-200"
+                className="w-full bg-maroon-500 hover:bg-maroon-600 text-white py-4 px-6 font-semibold transition-colors duration-200 border-2 border-maroon-500 hover:border-maroon-600 shadow-lg hover:shadow-xl"
               >
                 Calculate Tax Savings
               </Button>
@@ -186,7 +186,7 @@ export default function CalculatorsSection() {
               
               <Button 
                 onClick={calculateROI}
-                className="w-full bg-maroon-500 hover:bg-maroon-600 text-white py-4 px-6 font-semibold transition-colors duration-200"
+                className="w-full bg-maroon-500 hover:bg-maroon-600 text-white py-4 px-6 font-semibold transition-colors duration-200 border-2 border-maroon-500 hover:border-maroon-600 shadow-lg hover:shadow-xl"
               >
                 Calculate ROI
               </Button>

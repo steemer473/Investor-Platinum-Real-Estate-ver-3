@@ -56,7 +56,7 @@ export default function HeroSection() {
           <Button 
             onClick={scrollToContact}
             size="lg"
-            className="bg-maroon-500 hover:bg-maroon-600 text-white px-8 py-4 text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-2xl"
+            className="bg-maroon-500 hover:bg-maroon-600 text-white px-8 py-4 text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-2xl border-2 border-maroon-500 hover:border-maroon-600"
           >
             Book a Private Strategy Session
           </Button>
@@ -64,7 +64,7 @@ export default function HeroSection() {
             onClick={scrollToServices}
             variant="outline" 
             size="lg"
-            className="border-2 border-white hover:bg-white hover:text-gray-900 text-white px-8 py-4 text-lg font-semibold transition-all duration-300 bg-transparent"
+            className="border-2 border-white hover:bg-white hover:text-gray-900 text-white px-8 py-4 text-lg font-semibold transition-all duration-300 bg-transparent hover:border-maroon-500"
           >
             View Investment Opportunities
           </Button>
