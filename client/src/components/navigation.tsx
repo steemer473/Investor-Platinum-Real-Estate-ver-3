@@ -30,37 +30,37 @@ export default function Navigation() {
           <div className="hidden lg:flex items-center space-x-8">
             <button 
               onClick={() => scrollToSection('home')}
-              className="text-gray-700 hover:text-[#95131C] transition-colors duration-200 font-medium"
+              className="text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
             >
               Home
             </button>
             <button 
               onClick={() => scrollToSection('services')}
-              className="text-gray-700 hover:text-[#95131C] transition-colors duration-200 font-medium"
+              className="text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
             >
               Services
             </button>
             <button 
               onClick={() => scrollToSection('calculators')}
-              className="text-gray-700 hover:text-[#95131C] transition-colors duration-200 font-medium"
+              className="text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
             >
               Calculators
             </button>
             <button 
               onClick={() => scrollToSection('team')}
-              className="text-gray-700 hover:text-[#95131C] transition-colors duration-200 font-medium"
+              className="text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
             >
               Team
             </button>
             <button 
               onClick={() => scrollToSection('insights')}
-              className="text-gray-700 hover:text-[#95131C] transition-colors duration-200 font-medium"
+              className="text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
             >
               Market Insights
             </button>
             <button 
               onClick={() => scrollToSection('contact')}
-              className="text-gray-700 hover:text-[#95131C] transition-colors duration-200 font-medium"
+              className="text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
             >
               Contact
             </button>
@@ -70,14 +70,14 @@ export default function Navigation() {
           <div className="flex items-center space-x-4">
             <Button 
               onClick={() => scrollToSection('contact')}
-              className="hidden sm:block bg-[#95131C] hover:bg-[#7a0f17] text-white px-6 py-2 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105"
+              className="hidden sm:block bg-maroon-500 hover:bg-maroon-600 text-white px-6 py-2 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105"
             >
               Book Strategy Session
             </Button>
             <Button
               variant="ghost"
               size="icon"
-              className="lg:hidden p-2 rounded-md text-gray-700 hover:text-[#95131C]"
+              className="lg:hidden p-2 rounded-md text-gray-700 hover:text-maroon-500"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
               {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -91,43 +91,43 @@ export default function Navigation() {
             <div className="px-4 py-4 space-y-4">
               <button 
                 onClick={() => scrollToSection('home')}
-                className="block text-gray-700 hover:text-[#95131C] transition-colors duration-200 font-medium border-l-2 border-transparent hover:border-[#95131C] pl-3 py-2"
+                className="block text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium border-l-2 border-transparent hover:border-maroon-500 pl-3 py-2"
               >
                 Home
               </button>
               <button 
                 onClick={() => scrollToSection('services')}
-                className="block text-gray-700 hover:text-[#95131C] transition-colors duration-200 font-medium"
+                className="block text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
               >
                 Services
               </button>
               <button 
                 onClick={() => scrollToSection('calculators')}
-                className="block text-gray-700 hover:text-[#95131C] transition-colors duration-200 font-medium"
+                className="block text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
               >
                 Calculators
               </button>
               <button 
                 onClick={() => scrollToSection('team')}
-                className="block text-gray-700 hover:text-[#95131C] transition-colors duration-200 font-medium"
+                className="block text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
               >
                 Team
               </button>
               <button 
                 onClick={() => scrollToSection('insights')}
-                className="block text-gray-700 hover:text-[#95131C] transition-colors duration-200 font-medium"
+                className="block text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
               >
                 Market Insights
               </button>
               <button 
                 onClick={() => scrollToSection('contact')}
-                className="block text-gray-700 hover:text-[#95131C] transition-colors duration-200 font-medium"
+                className="block text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
               >
                 Contact
               </button>
               <Button 
                 onClick={() => scrollToSection('contact')}
-                className="w-full bg-[#95131C] hover:bg-[#7a0f17] text-white"
+                className="w-full bg-maroon-500 hover:bg-maroon-600 text-white"
               >
                 Book Strategy Session
               </Button>
