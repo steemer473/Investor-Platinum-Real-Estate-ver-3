@@ -144,6 +144,15 @@
 .hover\:border-maroon-800:hover { border-color: var(--maroon-800); }
 .hover\:border-maroon-900:hover { border-color: var(--maroon-900); }
 
+/* Custom gradient classes */
+.bg-maroon-gradient {
+  background: linear-gradient(135deg, var(--maroon-500) 0%, var(--maroon-600) 50%, var(--maroon-800) 100%);
+}
+
+.bg-maroon-gradient-radial {
+  background: radial-gradient(ellipse at center, var(--maroon-500) 0%, var(--maroon-600) 50%, var(--maroon-800) 100%);
+}
+
 /* Video background styles */
 .hero-video-container {
   position: relative;
