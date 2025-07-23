@@ -7,6 +7,7 @@ import TeamSection from "@/components/team-section";
 import MarketInsightsSection from "@/components/market-insights-section";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
+import AnimatedCounter from "@/components/animated-counter";
 
 export default function Home() {
   return (
@@ -86,19 +87,40 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
             <div className="text-white">
-              <div className="text-4xl lg:text-5xl font-bold mb-2">30+</div>
+              <AnimatedCounter
+                targetNumber={30}
+                suffix="+"
+                duration={2000}
+                className="text-4xl lg:text-5xl font-bold mb-2"
+              />
               <div className="text-maroon-100 text-lg">Years Experience</div>
             </div>
             <div className="text-white">
-              <div className="text-4xl lg:text-5xl font-bold mb-2">$500M+</div>
+              <AnimatedCounter
+                targetNumber={500}
+                prefix="$"
+                suffix="M+"
+                duration={2500}
+                className="text-4xl lg:text-5xl font-bold mb-2"
+              />
               <div className="text-maroon-100 text-lg">Properties Sold</div>
             </div>
             <div className="text-white">
-              <div className="text-4xl lg:text-5xl font-bold mb-2">1,200+</div>
+              <AnimatedCounter
+                targetNumber={1200}
+                suffix="+"
+                duration={2200}
+                className="text-4xl lg:text-5xl font-bold mb-2"
+              />
               <div className="text-maroon-100 text-lg">Investors Served</div>
             </div>
             <div className="text-white">
-              <div className="text-4xl lg:text-5xl font-bold mb-2">95%</div>
+              <AnimatedCounter
+                targetNumber={95}
+                suffix="%"
+                duration={1800}
+                className="text-4xl lg:text-5xl font-bold mb-2"
+              />
               <div className="text-maroon-100 text-lg">Client Satisfaction</div>
             </div>
           </div>
