@@ -1,7 +1,27 @@
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 export default function ServicesSection() {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
   const services = [
     {
       title: "Investor-Focused Property Sales",
@@ -85,7 +105,7 @@ export default function ServicesSection() {
   };
 
   return (
-    <section id="services" className="py-20 bg-white">
+    <section id="services" className="py-20 bg-white" ref={sectionRef}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="font-playfair text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
@@ -102,7 +122,8 @@ export default function ServicesSection() {
               <img 
                 src={service.image}
                 alt={`${service.title} consultation`}
-                className="w-full h-48 object-cover rounded-xl mb-6"
+                className={`w-full h-48 object-cover rounded-xl mb-6 transition-all duration-700 transform ${isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-8 scale-95'}`}
+                style={{ transitionDelay: `${index * 150}ms` }}
               />
               <h3 className="font-playfair text-2xl font-semibold text-gray-900 mb-2">{service.title}</h3>
               <h4 className="text-maroon-500 font-semibold mb-4">{service.subtitle}</h4>
