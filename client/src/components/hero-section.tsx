@@ -33,7 +33,7 @@ export default function HeroSection() {
       <div className="relative z-20 text-center text-white max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 animate-fade-in">
         <h1 className="font-playfair text-4xl sm:text-5xl lg:text-7xl font-bold mb-6 leading-tight">
           Your Real Estate Investment 
-          <span className="text-maroon-300"> Advisory Team</span>
+          <span className="text-maroon-50"> Advisory Team</span>
         </h1>
         <p className="text-xl sm:text-2xl lg:text-3xl mb-4 font-light">
           Backed by Buyers, Strategy & Experience
