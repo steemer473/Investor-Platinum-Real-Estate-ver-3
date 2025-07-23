@@ -1,24 +1,39 @@
+import AnimatedCounter from "./animated-counter";
+
 export default function MarketInsightsSection() {
+
   const marketData = [
     {
       title: "Atlanta Metro",
-      value: "$385K",
+      value: 385,
+      prefix: "$",
+      suffix: "K",
       label: "Median Investment Property",
-      trend: "↗ +12.3%",
+      trendValue: 12.3,
+      trendPrefix: "+",
+      trendSuffix: "%",
       trendColor: "text-green-500"
     },
     {
       title: "Rental Yield",
-      value: "6.2%", 
+      value: 6.2,
+      prefix: "",
+      suffix: "%",
       label: "Average Annual Return",
-      trend: "↗ +0.8%",
+      trendValue: 0.8,
+      trendPrefix: "+",
+      trendSuffix: "%",
       trendColor: "text-green-500"
     },
     {
       title: "Days on Market",
-      value: "28",
+      value: 28,
+      prefix: "",
+      suffix: "",
       label: "Investment Properties",
-      trend: "↘ -15 days",
+      trendValue: 15,
+      trendPrefix: "-",
+      trendSuffix: " days",
       trendColor: "text-red-500"
     }
   ];
@@ -41,9 +56,23 @@ export default function MarketInsightsSection() {
             <div key={index} className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-maroon-100 hover:border-maroon-300">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold text-gray-900">{data.title}</h3>
-                <span className={`text-sm font-medium ${data.trendColor}`}>{data.trend}</span>
+                <span className={`text-sm font-medium ${data.trendColor}`}>
+                  {data.title === "Days on Market" ? "↘" : "↗"} {data.trendPrefix}
+                  <AnimatedCounter
+                    targetNumber={data.trendValue}
+                    duration={2000}
+                    suffix={data.trendSuffix}
+                  />
+                </span>
               </div>
-              <div className="text-3xl font-bold text-maroon-500 mb-2">{data.value}</div>
+              <div className="text-3xl font-bold text-maroon-500 mb-2">
+                <AnimatedCounter
+                  targetNumber={data.value}
+                  duration={2500}
+                  prefix={data.prefix}
+                  suffix={data.suffix}
+                />
+              </div>
               <div className="text-sm text-gray-600">{data.label}</div>
             </div>
           ))}
