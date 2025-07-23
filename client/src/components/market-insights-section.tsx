@@ -1,4 +1,5 @@
 import AnimatedCounter from "./animated-counter";
+import { Button } from "@/components/ui/button";
 
 export default function MarketInsightsSection() {
 
@@ -89,10 +90,18 @@ export default function MarketInsightsSection() {
             <h3 className="font-playfair text-2xl font-semibold text-gray-900 mb-4">
               Georgia Real Estate Investment Trends
             </h3>
-            <p className="text-gray-600">
+            <p className="text-gray-600 mb-6">
               Interactive market analysis showing price trends, rental yields, and demand indicators across Georgia markets. 
               Our expert team analyzes these trends to identify the best investment opportunities for our clients.
             </p>
+            <div className="flex justify-center">
+              <Button 
+                size="lg"
+                className="bg-maroon-500 hover:bg-maroon-600 text-white px-8 py-4 text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-xl border-2 border-maroon-500 hover:border-maroon-600"
+              >
+                Download Your Market Report
+              </Button>
+            </div>
           </div>
         </div>
 
