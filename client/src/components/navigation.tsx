@@ -33,9 +33,9 @@ export default function Navigation() {
           {/* Logo */}
           <div className="flex items-center">
             <img 
-              src="https://assets.cdn.filesafe.space/pATQFhaQgHyXL2GrMcQ4/media/6591e726888153c8fc4a8f8f.png" 
+              src={new URL("@assets/main_1753239326900.png", import.meta.url).href}
               alt="Platinum Real Estate Logo" 
-              className="h-12 w-auto"
+              className="h-12 lg:h-16 w-auto"
             />
           </div>
 
