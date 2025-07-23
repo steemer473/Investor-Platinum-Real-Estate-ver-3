@@ -27,23 +27,15 @@ export default function HeroSection() {
 
   return (
     <section id="home" className="relative h-screen flex items-center justify-center overflow-hidden hero-video-container">
-      {/* Premium Real Estate Background with Parallax */}
+      {/* Georgia Landmark Background */}
       <div className="absolute inset-0 w-full h-full">
         <div 
           className="w-full h-full bg-cover bg-center bg-no-repeat hero-bg-animation"
           style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')`,
-            transform: `translateY(${scrollY * 0.5}px)`,
-            willChange: 'transform'
+            backgroundImage: `url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')`
           }}
         />
-        <div 
-          className="absolute inset-0 hero-video-overlay"
-          style={{
-            transform: `translateY(${scrollY * 0.3}px)`,
-            willChange: 'transform'
-          }}
-        ></div>
+        <div className="absolute inset-0 hero-video-overlay"></div>
       </div>
 
       {/* Hero Content */}
