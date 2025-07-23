@@ -1,4 +1,4 @@
-import { Award, TrendingUp, BookOpen, Users } from "lucide-react";
+import { Award, TrendingUp, BookOpen, Users, Home, Settings, GraduationCap, ArrowRightLeft } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 export default function TeamSection() {
@@ -35,6 +35,33 @@ export default function TeamSection() {
     "Multi-Million Dollar Producer",
     "CAM National Apartment Association",
     "ARM Institute Real Estate Management"
+  ];
+
+  const specializations = [
+    {
+      icon: Home,
+      title: "Residential and Investment Property Sales",
+      description: "Expert guidance in buying and selling residential properties and investment opportunities across Georgia markets.",
+      features: ["Market Analysis", "Negotiation Expertise", "Investment Evaluation"]
+    },
+    {
+      icon: Settings,
+      title: "Property Management Solutions",
+      description: "Full-service property management to maximize ROI and eliminate landlord headaches.",
+      features: ["Tenant Screening", "Maintenance Coordination", "Financial Reporting"]
+    },
+    {
+      icon: GraduationCap,
+      title: "Real Estate Coaching and Agent Development",
+      description: "Professional training and development programs to elevate real estate careers.",
+      features: ["Skills Training", "Market Education", "Professional Growth"]
+    },
+    {
+      icon: ArrowRightLeft,
+      title: "1031 Exchange and Investment Advisory",
+      description: "Strategic tax-deferred exchanges and comprehensive investment planning services.",
+      features: ["Tax Strategy", "Portfolio Planning", "Exchange Coordination"]
+    }
   ];
 
   return (
@@ -151,22 +178,80 @@ export default function TeamSection() {
           </div>
         </div>
 
-        {/* Team Specializations */}
-        <div className={`mt-16 bg-maroon-50 rounded-2xl p-8 border border-maroon-200 transition-all duration-1000 delay-600 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          <h3 className="font-playfair text-2xl font-semibold text-gray-900 mb-6 text-center">Our Team Specializes In:</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-3">
-              <p className="text-gray-700 font-medium">• Residential and Investment Property Sales</p>
-              <p className="text-gray-700 font-medium">• Property Management Solutions</p>
-            </div>
-            <div className="space-y-3">
-              <p className="text-gray-700 font-medium">• Real Estate Coaching and Agent Development</p>
-              <p className="text-gray-700 font-medium">• 1031 Exchange and Investment Advisory</p>
+        {/* Team Specializations - Enhanced */}
+        <div className={`mt-16 transition-all duration-1000 delay-600 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <div className="text-center mb-12">
+            <h3 className="font-playfair text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Our Team Specializes In</h3>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Comprehensive real estate services designed to maximize your investment success
+            </p>
+          </div>
+
+          {/* Specializations Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            {specializations.map((specialization, index) => (
+              <div 
+                key={index}
+                className={`group relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 border border-maroon-100 hover:border-maroon-300 transform hover:-translate-y-2 cursor-pointer ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}
+                style={{ transitionDelay: `${800 + index * 150}ms` }}
+              >
+                {/* Icon Header */}
+                <div className="flex items-center mb-6">
+                  <div className="w-16 h-16 bg-maroon-100 group-hover:bg-maroon-500 rounded-xl flex items-center justify-center transition-all duration-300 mr-4">
+                    <specialization.icon className="w-8 h-8 text-maroon-500 group-hover:text-white transition-colors duration-300" />
+                  </div>
+                  <h4 className="font-playfair text-xl font-semibold text-gray-900 group-hover:text-maroon-600 transition-colors duration-300">
+                    {specialization.title}
+                  </h4>
+                </div>
+
+                {/* Description */}
+                <p className="text-gray-600 leading-relaxed mb-6 group-hover:text-gray-700 transition-colors duration-300">
+                  {specialization.description}
+                </p>
+
+                {/* Features */}
+                <div className="space-y-2">
+                  {specialization.features.map((feature, featureIndex) => (
+                    <div 
+                      key={featureIndex}
+                      className="flex items-center text-sm text-gray-500 group-hover:text-maroon-600 transition-colors duration-300"
+                    >
+                      <div className="w-1.5 h-1.5 bg-maroon-400 rounded-full mr-3 group-hover:bg-maroon-500 transition-colors duration-300"></div>
+                      <span className="font-medium">{feature}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Hover Effect Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-br from-maroon-500/5 to-maroon-600/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+              </div>
+            ))}
+          </div>
+
+          {/* Collaborative Approach Section */}
+          <div className={`bg-maroon-gradient rounded-2xl p-8 text-white text-center transition-all duration-1000 delay-1200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <div className="max-w-4xl mx-auto">
+              <h4 className="font-playfair text-2xl font-semibold mb-4">Our Collaborative Advantage</h4>
+              <p className="text-xl leading-relaxed mb-6">
+                What truly sets us apart is our collaborative approach. We work as one unit—sharing insights, strategies, and resources—to ensure that every client, agent, and investor receives the highest level of service and support.
+              </p>
+              <div className="flex flex-wrap justify-center gap-6 text-maroon-100">
+                <div className="flex items-center">
+                  <Users className="w-5 h-5 mr-2" />
+                  <span className="font-medium">Unified Team</span>
+                </div>
+                <div className="flex items-center">
+                  <TrendingUp className="w-5 h-5 mr-2" />
+                  <span className="font-medium">Shared Insights</span>
+                </div>
+                <div className="flex items-center">
+                  <Award className="w-5 h-5 mr-2" />
+                  <span className="font-medium">Premium Service</span>
+                </div>
+              </div>
             </div>
           </div>
-          <p className="text-gray-600 mt-6 text-center leading-relaxed">
-            What truly sets us apart is our collaborative approach. We work as one unit—sharing insights, strategies, and resources—to ensure that every client, agent, and investor receives the highest level of service and support.
-          </p>
         </div>
       </div>
     </section>
