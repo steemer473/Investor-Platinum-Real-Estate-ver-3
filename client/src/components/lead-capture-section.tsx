@@ -61,7 +61,7 @@ export default function LeadCaptureSection() {
   };
 
   return (
-    <section className="py-20 bg-maroon-500">
+    <section className="py-20 bg-maroon-gradient">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2 className="font-playfair text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
           Get Exclusive Access to Off-Market Properties & Insider Investment Deals
