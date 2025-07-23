@@ -91,11 +91,11 @@ export default function MarketInsightsSection() {
         <div className="bg-white rounded-2xl p-8 shadow-lg border border-maroon-100 overflow-hidden">
           <div className="relative h-64 rounded-xl overflow-hidden">
             <img 
-              src="https://images.unsplash.com/photo-1560472355-109703aa3edc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=400"
+              src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=400"
               alt="Investment performance charts and analytics showing Georgia market trends"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover transition-transform duration-75"
               style={{
-                transform: `translateY(${(scrollY - 1000) * 0.15}px)`,
+                transform: `translateY(${scrollY * 0.1}px)`,
                 willChange: 'transform'
               }}
             />
