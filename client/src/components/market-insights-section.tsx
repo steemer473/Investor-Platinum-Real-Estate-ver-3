@@ -88,18 +88,17 @@ export default function MarketInsightsSection() {
         </div>
 
         {/* Chart Section */}
-        <div className="bg-white rounded-2xl p-8 shadow-lg border border-maroon-100 overflow-hidden">
+        <div className="bg-white rounded-2xl p-8 shadow-lg border border-maroon-100">
           <div className="relative h-64 rounded-xl overflow-hidden">
             <img 
-              src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=400"
+              src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=400"
               alt="Investment performance charts and analytics showing Georgia market trends"
-              className="w-full h-full object-cover transition-transform duration-75"
+              className="w-full h-64 object-cover rounded-xl"
               style={{
-                transform: `translateY(${scrollY * 0.1}px)`,
-                willChange: 'transform'
+                transform: `translateY(${scrollY * 0.05}px)`
               }}
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-maroon-900/20 via-transparent to-gray-900/20"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-maroon-900/10 to-gray-900/10 rounded-xl"></div>
           </div>
           <div className="text-center mt-6">
             <h3 className="font-playfair text-2xl font-semibold text-gray-900 mb-4">
