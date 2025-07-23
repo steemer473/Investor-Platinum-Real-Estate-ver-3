@@ -1,7 +1,16 @@
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
+import { useEffect, useState } from "react";
 
 export default function HeroSection() {
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   const scrollToServices = () => {
     const element = document.getElementById('services');
     if (element) {
@@ -18,15 +27,23 @@ export default function HeroSection() {
 
   return (
     <section id="home" className="relative h-screen flex items-center justify-center overflow-hidden hero-video-container">
-      {/* Georgia Landmark Background */}
+      {/* Premium Real Estate Background with Parallax */}
       <div className="absolute inset-0 w-full h-full">
         <div 
           className="w-full h-full bg-cover bg-center bg-no-repeat hero-bg-animation"
           style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')`
+            backgroundImage: `url('https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')`,
+            transform: `translateY(${scrollY * 0.5}px)`,
+            willChange: 'transform'
           }}
         />
-        <div className="absolute inset-0 hero-video-overlay"></div>
+        <div 
+          className="absolute inset-0 hero-video-overlay"
+          style={{
+            transform: `translateY(${scrollY * 0.3}px)`,
+            willChange: 'transform'
+          }}
+        ></div>
       </div>
 
       {/* Hero Content */}
