@@ -78,16 +78,16 @@
 }
 
 /* Custom maroon color classes */
-.text-maroon-50 { color: hsl(var(--maroon-50)); }
-.text-maroon-100 { color: hsl(var(--maroon-100)); }
-.text-maroon-200 { color: hsl(var(--maroon-200)); }
-.text-maroon-300 { color: hsl(var(--maroon-300)); }
-.text-maroon-400 { color: hsl(var(--maroon-400)); }
-.text-maroon-500 { color: hsl(var(--maroon-500)); }
-.text-maroon-600 { color: hsl(var(--maroon-600)); }
-.text-maroon-700 { color: hsl(var(--maroon-700)); }
-.text-maroon-800 { color: hsl(var(--maroon-800)); }
-.text-maroon-900 { color: hsl(var(--maroon-900)); }
+.text-maroon-50 { color: var(--maroon-50); }
+.text-maroon-100 { color: var(--maroon-100); }
+.text-maroon-200 { color: var(--maroon-200); }
+.text-maroon-300 { color: var(--maroon-300); }
+.text-maroon-400 { color: var(--maroon-400); }
+.text-maroon-500 { color: var(--maroon-500); }
+.text-maroon-600 { color: var(--maroon-600); }
+.text-maroon-700 { color: var(--maroon-700); }
+.text-maroon-800 { color: var(--maroon-800); }
+.text-maroon-900 { color: var(--maroon-900); }
 
 .bg-maroon-50 { background-color: var(--maroon-50); }
 .bg-maroon-100 { background-color: var(--maroon-100); }
@@ -132,6 +132,17 @@
 .hover\:text-maroon-700:hover { color: var(--maroon-700); }
 .hover\:text-maroon-800:hover { color: var(--maroon-800); }
 .hover\:text-maroon-900:hover { color: var(--maroon-900); }
+
+.hover\:border-maroon-50:hover { border-color: var(--maroon-50); }
+.hover\:border-maroon-100:hover { border-color: var(--maroon-100); }
+.hover\:border-maroon-200:hover { border-color: var(--maroon-200); }
+.hover\:border-maroon-300:hover { border-color: var(--maroon-300); }
+.hover\:border-maroon-400:hover { border-color: var(--maroon-400); }
+.hover\:border-maroon-500:hover { border-color: var(--maroon-500); }
+.hover\:border-maroon-600:hover { border-color: var(--maroon-600); }
+.hover\:border-maroon-700:hover { border-color: var(--maroon-700); }
+.hover\:border-maroon-800:hover { border-color: var(--maroon-800); }
+.hover\:border-maroon-900:hover { border-color: var(--maroon-900); }
 
 /* Video background styles */
 .hero-video-container {

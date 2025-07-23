@@ -30,7 +30,7 @@ export default function Home() {
             {/* Analyze */}
             <div className="text-center group">
               <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-maroon-100 hover:border-maroon-300">
-                <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-maroon-500 transition-colors duration-300 bg-[95131c]">
+                <div className="w-20 h-20 bg-maroon-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-maroon-500 transition-colors duration-300">
                   <svg className="h-10 w-10 text-maroon-500 group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                   </svg>
