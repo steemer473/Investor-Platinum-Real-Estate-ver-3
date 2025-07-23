@@ -83,7 +83,7 @@ export default function Home() {
         </div>
       </section>
       {/* Statistics Section */}
-      <section className="py-16 bg-maroon-500">
+      <section className="py-16 bg-gradient-to-br from-maroon-500 via-maroon-600 to-maroon-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
             <div className="text-white">
