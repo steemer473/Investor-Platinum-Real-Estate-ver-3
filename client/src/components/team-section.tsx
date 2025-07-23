@@ -1,5 +1,4 @@
-import { Linkedin, Mail, Award, TrendingUp, BookOpen, Users } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Award, TrendingUp, BookOpen, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 export default function TeamSection() {
@@ -23,12 +22,7 @@ export default function TeamSection() {
     return () => observer.disconnect();
   }, []);
 
-  const teamMember = {
-    name: "Michael Thompson",
-    role: "Senior Investment Advisor",
-    description: "15+ years specializing in 1031 exchanges and multi-family investments across Georgia markets.",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-  };
+
 
   const achievements = [
     { icon: TrendingUp, label: "$2 Billion+", description: "In Assets Managed" },
@@ -58,37 +52,7 @@ export default function TeamSection() {
           </p>
         </div>
 
-        {/* Single Team Member */}
-        <div className={`flex justify-center mb-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          <div className="text-center group max-w-md">
-            <img 
-              src={teamMember.image}
-              alt={`${teamMember.name} - ${teamMember.role}`}
-              className="w-48 h-48 rounded-full mx-auto mb-6 object-cover group-hover:scale-105 transition-transform duration-300"
-            />
-            <h3 className="font-playfair text-2xl font-semibold text-gray-900 mb-2">{teamMember.name}</h3>
-            <p className="text-maroon-500 font-medium mb-3">{teamMember.role}</p>
-            <p className="text-gray-600 text-sm leading-relaxed mb-4">
-              {teamMember.description}
-            </p>
-            <div className="flex justify-center space-x-3">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="w-8 h-8 bg-maroon-100 rounded-full flex items-center justify-center text-maroon-500 hover:bg-maroon-500 hover:text-white transition-colors duration-200"
-              >
-                <Linkedin className="h-4 w-4" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="w-8 h-8 bg-maroon-100 rounded-full flex items-center justify-center text-maroon-500 hover:bg-maroon-500 hover:text-white transition-colors duration-200"
-              >
-                <Mail className="h-4 w-4" />
-              </Button>
-            </div>
-          </div>
-        </div>
+
 
         {/* Luther Ragsdale Founder Section */}
         <div className={`transition-all duration-1200 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
