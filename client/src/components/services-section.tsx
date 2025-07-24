@@ -137,7 +137,13 @@ export default function ServicesSection() {
                 ))}
               </ul>
               <Button 
-                onClick={scrollToContact}
+                onClick={() => {
+                  const serviceSlug = service.title.toLowerCase()
+                    .replace(/\s+/g, '-')
+                    .replace(/&/g, '')
+                    .replace(/,/g, '');
+                  window.location.href = `/services/${serviceSlug}`;
+                }}
                 variant="ghost"
                 className="text-maroon-500 font-semibold hover:text-maroon-600 transition-colors duration-200 group-hover:translate-x-1 transform p-0 border-b-2 border-transparent hover:border-maroon-500"
               >
