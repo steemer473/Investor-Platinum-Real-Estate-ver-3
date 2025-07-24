@@ -46,7 +46,7 @@ The application uses a PostgreSQL database with three main tables:
 ### Page Structure
 - **Homepage**: Hero section, services overview, calculators, lead capture
 - **Navigation**: Clean scroll-to-section navigation with smart Home button
-- **Service Sub-pages**: Investor Property Sales, 1031 Exchange Advisory, Buyer Services
+- **Service Sub-pages**: Complete set of 6 dedicated service pages with detailed information
 - **Team**: Professional team showcase
 - **Market Insights**: Real estate market data presentation
 - **Contact**: Multi-purpose contact and consultation booking
@@ -127,3 +127,6 @@ The application uses a PostgreSQL database with three main tables:
 - **Clean Navigation Structure**: All navigation buttons use consistent scroll-to-section behavior
 - **Mobile Navigation**: Consistent behavior across desktop and mobile interfaces
 - **Scroll-to-Top Button**: Added floating button in bottom-right corner with ChevronUp icon, appears after 400px scroll
+- **Cross-page Navigation Fix**: Fixed Services button to properly navigate and scroll when clicked from sub-pages
+- **Complete Service Pages**: Created all 6 service sub-pages with professional layouts and CTA sections
+- **URL Slug Generation**: Fixed double-dash issue in URL generation for clean, SEO-friendly URLs
