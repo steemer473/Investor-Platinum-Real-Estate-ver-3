@@ -25,6 +25,12 @@ export default function Navigation() {
   }, []);
 
   const scrollToSection = (sectionId: string) => {
+    // If we're not on the homepage, navigate there first
+    if (window.location.pathname !== '/') {
+      window.location.href = `/#${sectionId}`;
+      return;
+    }
+    
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
@@ -40,21 +46,23 @@ export default function Navigation() {
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <div className="flex items-center">
-            <img 
-              src={new URL("@assets/main_1753239326900.png", import.meta.url).href}
-              alt="Platinum Real Estate Logo" 
-              className="h-12 lg:h-16 w-auto"
-            />
+            <Link href="/">
+              <img 
+                src={new URL("@assets/main_1753239326900.png", import.meta.url).href}
+                alt="Platinum Real Estate Logo" 
+                className="h-12 lg:h-16 w-auto cursor-pointer"
+              />
+            </Link>
           </div>
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-8">
-            <button 
-              onClick={() => scrollToSection('home')}
+            <Link 
+              href="/"
               className="text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
             >
               Home
-            </button>
+            </Link>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button className="text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium flex items-center">
@@ -64,12 +72,12 @@ export default function Navigation() {
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-56">
                 <DropdownMenuItem asChild>
-                  <button 
-                    onClick={() => scrollToSection('services')}
-                    className="w-full text-left px-2 py-1.5 hover:bg-gray-100 rounded-sm"
+                  <Link 
+                    href="/#services"
+                    className="block w-full text-left px-2 py-1.5 hover:bg-gray-100 rounded-sm"
                   >
                     All Services
-                  </button>
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link 
@@ -146,12 +154,13 @@ export default function Navigation() {
         {isMenuOpen && (
           <div className="lg:hidden border-t border-maroon-200/30 bg-white/95 backdrop-blur-md">
             <div className="px-4 py-4 space-y-4">
-              <button 
-                onClick={() => scrollToSection('home')}
+              <Link 
+                href="/"
                 className="block text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium border-l-2 border-transparent hover:border-maroon-500 pl-3 py-2"
+                onClick={() => setIsMenuOpen(false)}
               >
                 Home
-              </button>
+              </Link>
               <div>
                 <button 
                   onClick={() => setIsServicesOpen(!isServicesOpen)}
@@ -162,12 +171,13 @@ export default function Navigation() {
                 </button>
                 {isServicesOpen && (
                   <div className="ml-6 mt-2 space-y-2">
-                    <button 
-                      onClick={() => scrollToSection('services')}
+                    <Link 
+                      href="/#services"
                       className="block w-full text-left text-gray-600 hover:text-maroon-500 transition-colors duration-200 py-1"
+                      onClick={() => setIsMenuOpen(false)}
                     >
                       All Services
-                    </button>
+                    </Link>
                     <Link 
                       href="/services/investor-focused-property-sales"
                       className="block w-full text-left text-gray-600 hover:text-maroon-500 transition-colors duration-200 py-1"
