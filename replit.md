@@ -39,12 +39,13 @@ The application uses a PostgreSQL database with three main tables:
 - **Lead Capture Forms**: Property investor lead generation with validation
 - **Investment Calculators**: ROI and 1031 exchange savings calculators
 - **Contact Management**: Service inquiry forms with categorization
+- **Smart Navigation**: Scroll-to-section navigation with intelligent Home button behavior
 - **Responsive Design**: Mobile-first approach with Tailwind CSS
 
 ### Page Structure
 - **Homepage**: Hero section, services overview, calculators, lead capture
-- **Navigation**: Smooth scrolling single-page application
-- **Services**: Detailed investment services breakdown
+- **Navigation**: Clean scroll-to-section navigation with smart Home button
+- **Service Sub-pages**: Investor Property Sales, 1031 Exchange Advisory, Buyer Services
 - **Team**: Professional team showcase
 - **Market Insights**: Real estate market data presentation
 - **Contact**: Multi-purpose contact and consultation booking
@@ -115,3 +116,12 @@ The application uses a PostgreSQL database with three main tables:
 - **Migrations**: Generated in `./migrations` directory
 - **Deployment**: `npm run db:push` applies schema changes
 - **Connection**: Uses connection pooling through Neon serverless driver
+
+## Recent Changes
+
+### Navigation System Improvements (January 2025)
+- **Simplified Services Navigation**: Removed dropdown menu, Services button now scrolls to section
+- **Smart Home Button**: Detects scroll position and scrolls to top when hero section is out of view
+- **Service Sub-pages Access**: Users access detailed service pages through "Learn more" links in Services section
+- **Clean Navigation Structure**: All navigation buttons use consistent scroll-to-section behavior
+- **Mobile Navigation**: Consistent behavior across desktop and mobile interfaces
