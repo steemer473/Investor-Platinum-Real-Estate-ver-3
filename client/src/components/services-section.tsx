@@ -139,9 +139,10 @@ export default function ServicesSection() {
               <Button 
                 onClick={() => {
                   const serviceSlug = service.title.toLowerCase()
-                    .replace(/\s+/g, '-')
                     .replace(/&/g, '')
-                    .replace(/,/g, '');
+                    .replace(/,/g, '')
+                    .replace(/\s+/g, '-')
+                    .replace(/-+/g, '-');
                   window.location.href = `/services/${serviceSlug}`;
                 }}
                 variant="ghost"
