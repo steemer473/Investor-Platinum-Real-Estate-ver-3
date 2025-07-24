@@ -43,10 +43,11 @@ export default function Navigation() {
     setIsMenuOpen(false);
   };
 
-  const handlePageNavigation = (href: string) => {
-    // If we're already on this page, scroll to top
+  const handlePageNavigation = (href: string, event?: React.MouseEvent) => {
+    // If we're already on this page, prevent navigation and scroll to top
     if (window.location.pathname === href || 
         (href === '/' && window.location.pathname === '/')) {
+      event?.preventDefault();
       scrollToTop();
     }
     // Otherwise, let the Link component handle navigation normally
@@ -60,7 +61,7 @@ export default function Navigation() {
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <div className="flex items-center">
-            <Link href="/" onClick={() => handlePageNavigation('/')}>
+            <Link href="/" onClick={(e) => handlePageNavigation('/', e)}>
               <img 
                 src={new URL("@assets/main_1753239326900.png", import.meta.url).href}
                 alt="Platinum Real Estate Logo" 
@@ -74,7 +75,7 @@ export default function Navigation() {
             <Link 
               href="/"
               className="text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
-              onClick={() => handlePageNavigation('/')}
+              onClick={(e) => handlePageNavigation('/', e)}
             >
               Home
             </Link>
@@ -98,7 +99,7 @@ export default function Navigation() {
                   <Link 
                     href="/services/investor-focused-property-sales"
                     className="block w-full text-left px-2 py-1.5 hover:bg-gray-100 rounded-sm"
-                    onClick={() => handlePageNavigation('/services/investor-focused-property-sales')}
+                    onClick={(e) => handlePageNavigation('/services/investor-focused-property-sales', e)}
                   >
                     Investor Property Sales
                   </Link>
@@ -107,7 +108,7 @@ export default function Navigation() {
                   <Link 
                     href="/services/1031-exchange-advisory"
                     className="block w-full text-left px-2 py-1.5 hover:bg-gray-100 rounded-sm"
-                    onClick={() => handlePageNavigation('/services/1031-exchange-advisory')}
+                    onClick={(e) => handlePageNavigation('/services/1031-exchange-advisory', e)}
                   >
                     1031 Exchange Advisory
                   </Link>
@@ -116,7 +117,7 @@ export default function Navigation() {
                   <Link 
                     href="/services/buyer-services-for-investors"
                     className="block w-full text-left px-2 py-1.5 hover:bg-gray-100 rounded-sm"
-                    onClick={() => handlePageNavigation('/services/buyer-services-for-investors')}
+                    onClick={(e) => handlePageNavigation('/services/buyer-services-for-investors', e)}
                   >
                     Buyer Services
                   </Link>
@@ -175,8 +176,8 @@ export default function Navigation() {
               <Link 
                 href="/"
                 className="block text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium border-l-2 border-transparent hover:border-maroon-500 pl-3 py-2"
-                onClick={() => {
-                  handlePageNavigation('/');
+                onClick={(e) => {
+                  handlePageNavigation('/', e);
                   setIsMenuOpen(false);
                 }}
               >
@@ -202,8 +203,8 @@ export default function Navigation() {
                     <Link 
                       href="/services/investor-focused-property-sales"
                       className="block w-full text-left text-gray-600 hover:text-maroon-500 transition-colors duration-200 py-1"
-                      onClick={() => {
-                        handlePageNavigation('/services/investor-focused-property-sales');
+                      onClick={(e) => {
+                        handlePageNavigation('/services/investor-focused-property-sales', e);
                         setIsMenuOpen(false);
                       }}
                     >
@@ -212,8 +213,8 @@ export default function Navigation() {
                     <Link 
                       href="/services/1031-exchange-advisory"
                       className="block w-full text-left text-gray-600 hover:text-maroon-500 transition-colors duration-200 py-1"
-                      onClick={() => {
-                        handlePageNavigation('/services/1031-exchange-advisory');
+                      onClick={(e) => {
+                        handlePageNavigation('/services/1031-exchange-advisory', e);
                         setIsMenuOpen(false);
                       }}
                     >
@@ -222,8 +223,8 @@ export default function Navigation() {
                     <Link 
                       href="/services/buyer-services-for-investors"
                       className="block w-full text-left text-gray-600 hover:text-maroon-500 transition-colors duration-200 py-1"
-                      onClick={() => {
-                        handlePageNavigation('/services/buyer-services-for-investors');
+                      onClick={(e) => {
+                        handlePageNavigation('/services/buyer-services-for-investors', e);
                         setIsMenuOpen(false);
                       }}
                     >
