@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [location, setLocation] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,22 +19,33 @@ export default function Navigation() {
   }, []);
 
   const scrollToSection = (sectionId: string) => {
-    // If we're not on the homepage, navigate there first
-    if (window.location.pathname !== '/') {
-      window.location.href = `/#${sectionId}`;
+    setIsMenuOpen(false);
+    
+    // If we're not on the homepage, navigate there first then scroll
+    if (location !== '/') {
+      // Navigate to homepage using Wouter
+      setLocation('/');
+      
+      // Wait for navigation and page render, then scroll to section
+      setTimeout(() => {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 300);
       return;
     }
     
+    // If already on homepage, scroll directly
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
-    setIsMenuOpen(false);
   };
 
   const handleHomeClick = (event: React.MouseEvent) => {
     // If we're on the homepage and hero is out of view, scroll to top instead of navigating
-    if (window.location.pathname === '/') {
+    if (location === '/') {
       const heroElement = document.getElementById('home');
       if (heroElement) {
         const heroRect = heroElement.getBoundingClientRect();
