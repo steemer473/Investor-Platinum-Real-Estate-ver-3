@@ -40,6 +40,7 @@ The application uses a PostgreSQL database with three main tables:
 - **Investment Calculators**: ROI and 1031 exchange savings calculators
 - **Contact Management**: Service inquiry forms with categorization
 - **Smart Navigation**: Scroll-to-section navigation with intelligent Home button behavior
+- **Scroll-to-Top Button**: Floating button with smooth animations and maroon theme styling
 - **Responsive Design**: Mobile-first approach with Tailwind CSS
 
 ### Page Structure
@@ -125,3 +126,4 @@ The application uses a PostgreSQL database with three main tables:
 - **Service Sub-pages Access**: Users access detailed service pages through "Learn more" links in Services section
 - **Clean Navigation Structure**: All navigation buttons use consistent scroll-to-section behavior
 - **Mobile Navigation**: Consistent behavior across desktop and mobile interfaces
+- **Scroll-to-Top Button**: Added floating button in bottom-right corner with ChevronUp icon, appears after 400px scroll
