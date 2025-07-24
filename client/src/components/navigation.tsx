@@ -44,9 +44,8 @@ export default function Navigation() {
   };
 
   const handlePageNavigation = (href: string, event?: React.MouseEvent) => {
-    // If we're already on this page, prevent navigation and scroll to top
-    if (window.location.pathname === href || 
-        (href === '/' && window.location.pathname === '/')) {
+    // If we're already on this exact page, prevent navigation and scroll to top
+    if (window.location.pathname === href) {
       event?.preventDefault();
       scrollToTop();
     }
