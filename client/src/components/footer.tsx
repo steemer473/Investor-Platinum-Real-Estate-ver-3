@@ -1,5 +1,6 @@
 import { Facebook, Linkedin, Twitter } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
 
 export default function Footer() {
   const scrollToSection = (sectionId: string) => {
@@ -12,7 +13,7 @@ export default function Footer() {
   return (
     <footer className="bg-gray-900 text-white py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Company Info */}
           <div className="col-span-1 lg:col-span-2">
             <div className="flex items-center mb-6">
@@ -144,6 +145,37 @@ export default function Footer() {
                 >
                   Contact Us
                 </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Sub-pages */}
+          <div>
+            <h4 className="font-semibold text-lg mb-6">Sub-pages</h4>
+            <ul className="space-y-3 text-gray-300">
+              <li>
+                <Link 
+                  href="/services/investor-focused-property-sales"
+                  className="hover:text-maroon-300 transition-colors duration-200 text-left block"
+                >
+                  Investor Property Sales
+                </Link>
+              </li>
+              <li>
+                <Link 
+                  href="/services/1031-exchange-advisory"
+                  className="hover:text-maroon-300 transition-colors duration-200 text-left block"
+                >
+                  1031 Exchange Advisory
+                </Link>
+              </li>
+              <li>
+                <Link 
+                  href="/services/buyer-services-for-investors"
+                  className="hover:text-maroon-300 transition-colors duration-200 text-left block"
+                >
+                  Buyer Services
+                </Link>
               </li>
             </ul>
           </div>
