@@ -31,6 +31,25 @@ export default function Navigation() {
     setIsMenuOpen(false);
   };
 
+  const handleHomeClick = (event: React.MouseEvent) => {
+    // If we're on the homepage and hero is out of view, scroll to top instead of navigating
+    if (window.location.pathname === '/') {
+      const heroElement = document.getElementById('home');
+      if (heroElement) {
+        const heroRect = heroElement.getBoundingClientRect();
+        // If hero section is not visible (scrolled past it), scroll to top
+        if (heroRect.bottom < 0) {
+          event.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          setIsMenuOpen(false);
+          return;
+        }
+      }
+    }
+    // Otherwise, allow normal navigation
+    setIsMenuOpen(false);
+  };
+
 
 
   return (
@@ -41,7 +60,7 @@ export default function Navigation() {
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <div className="flex items-center">
-            <Link href="/">
+            <Link href="/" onClick={handleHomeClick}>
               <img 
                 src={new URL("@assets/main_1753239326900.png", import.meta.url).href}
                 alt="Platinum Real Estate Logo" 
@@ -55,6 +74,7 @@ export default function Navigation() {
             <Link 
               href="/"
               className="text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium"
+              onClick={handleHomeClick}
             >
               Home
             </Link>
@@ -116,7 +136,7 @@ export default function Navigation() {
               <Link 
                 href="/"
                 className="block text-gray-700 hover:text-maroon-500 transition-colors duration-200 font-medium border-l-2 border-transparent hover:border-maroon-500 pl-3 py-2"
-                onClick={() => setIsMenuOpen(false)}
+                onClick={handleHomeClick}
               >
                 Home
               </Link>
