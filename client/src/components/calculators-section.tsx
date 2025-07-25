@@ -64,9 +64,13 @@ export default function CalculatorsSection() {
       const annualIncome = capRateTimeframe === 'monthly' ? income * 12 : income;
       const annualExpenses = capRateTimeframe === 'monthly' ? expenses * 12 : expenses;
       
-      const noi = annualIncome - annualExpenses; // Net Operating Income
-      const capRate = (noi / propertyValue) * 100;
-      setCapRateResults({ capRate: capRate, noi: noi });
+      const annualNoi = annualIncome - annualExpenses; // Annual Net Operating Income
+      const capRate = (annualNoi / propertyValue) * 100;
+      
+      // Display NOI based on current timeframe
+      const displayNoi = capRateTimeframe === 'monthly' ? income - expenses : annualNoi;
+      
+      setCapRateResults({ capRate: capRate, noi: displayNoi });
     }
   };
 
@@ -197,7 +201,9 @@ export default function CalculatorsSection() {
                     <div className="text-3xl font-bold text-maroon-500 mb-2">
                       ${capRateResults.noi.toLocaleString()}
                     </div>
-                    <div className="text-sm text-gray-600">Net Operating Income</div>
+                    <div className="text-sm text-gray-600">
+                      {capRateTimeframe === 'monthly' ? 'Monthly' : 'Annual'} NOI
+                    </div>
                   </div>
                 </div>
               )}
