@@ -125,7 +125,7 @@ export default function Navigation() {
           {/* CTA Button */}
           <div className="flex items-center space-x-4">
             <Button 
-              onClick={() => scrollToSection('contact')}
+              onClick={() => window.open('https://api.levelplaydigital.com/widget/booking/vxe0N1NPwa6Fnc4fbDpO', '_blank')}
               className="hidden sm:block bg-maroon-500 hover:bg-maroon-600 text-white px-6 py-2 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105"
             >
               Book Strategy Session
@@ -183,7 +183,7 @@ export default function Navigation() {
                 Contact
               </button>
               <Button 
-                onClick={() => scrollToSection('contact')}
+                onClick={() => window.open('https://api.levelplaydigital.com/widget/booking/vxe0N1NPwa6Fnc4fbDpO', '_blank')}
                 className="w-full bg-maroon-500 hover:bg-maroon-600 text-white"
               >
                 Book Strategy Session
