@@ -177,7 +177,7 @@ export default function Footer() {
               </li>
               <li>
                 <button 
-                  onClick={() => scrollToSection('contact')}
+                  onClick={() => scrollToSectionFromAnyPage('contact')}
                   className="hover:text-maroon-300 transition-colors duration-200 text-left"
                 >
                   Schedule Consultation
