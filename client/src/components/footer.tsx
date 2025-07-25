@@ -63,6 +63,11 @@ export default function Footer() {
                 <Link 
                   href="/services/investor-focused-property-sales"
                   className="hover:text-maroon-300 transition-colors duration-200 text-left block"
+                  onClick={() => {
+                    setTimeout(() => {
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }, 100);
+                  }}
                 >
                   Investor Property Sales
                 </Link>
