@@ -134,3 +134,4 @@ The application uses a PostgreSQL database with three main tables:
 - **Legal Pages**: Added comprehensive Privacy Policy and Terms of Service pages with proper navigation
 - **Cross-page Footer Navigation**: Fixed Quick Links to properly navigate from sub-pages to homepage sections using Wouter routing
 - **Founder Image Integration**: Replaced placeholder image with Luther Ragsdale's professional headshot with performance optimizations
+- **Contact Section Styling**: Fixed Quick Calendar Booking border to match Office Hours section for visual consistency
