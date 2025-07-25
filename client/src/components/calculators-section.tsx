@@ -5,10 +5,10 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function CalculatorsSection() {
-  const [exchangeData, setExchangeData] = useState({
-    currentValue: '',
-    originalPrice: '',
-    depreciation: ''
+  const [capRateData, setCapRateData] = useState({
+    propertyValue: '',
+    annualIncome: '',
+    annualExpenses: ''
   });
 
   const [roiData, setRoiData] = useState({
@@ -17,20 +17,18 @@ export default function CalculatorsSection() {
     monthlyExpenses: ''
   });
 
-  const [exchangeResults, setExchangeResults] = useState<{taxSavings: number} | null>(null);
+  const [capRateResults, setCapRateResults] = useState<{capRate: number, noi: number} | null>(null);
   const [roiResults, setRoiResults] = useState<{cashOnCash: number, annualCashFlow: number} | null>(null);
 
-  const calculateExchangeSavings = () => {
-    const current = parseFloat(exchangeData.currentValue) || 0;
-    const original = parseFloat(exchangeData.originalPrice) || 0;
-    const deprec = parseFloat(exchangeData.depreciation) || 0;
+  const calculateCapRate = () => {
+    const propertyValue = parseFloat(capRateData.propertyValue) || 0;
+    const annualIncome = parseFloat(capRateData.annualIncome) || 0;
+    const annualExpenses = parseFloat(capRateData.annualExpenses) || 0;
     
-    if (current > 0 && original > 0) {
-      const capitalGain = current - original;
-      const totalTaxableGain = capitalGain + deprec;
-      // Simplified calculation - typically 15-20% capital gains + 25% depreciation recapture
-      const estimatedTaxSavings = (capitalGain * 0.15) + (deprec * 0.25);
-      setExchangeResults({ taxSavings: estimatedTaxSavings });
+    if (propertyValue > 0 && annualIncome > 0) {
+      const noi = annualIncome - annualExpenses; // Net Operating Income
+      const capRate = (noi / propertyValue) * 100;
+      setCapRateResults({ capRate: capRate, noi: noi });
     }
   };
 
@@ -64,70 +62,76 @@ export default function CalculatorsSection() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* 1031 Exchange Calculator */}
+          {/* Cap Rate Calculator */}
           <Card className="shadow-xl border-maroon-200">
             <CardHeader>
               <CardTitle className="font-playfair text-2xl font-semibold text-gray-900 text-center">
-                1031 Exchange Tax Savings Calculator
+                Cap Rate Calculator
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <div>
-                <Label htmlFor="currentValue" className="block text-sm font-medium text-gray-700 mb-2">
-                  Current Property Value
+                <Label htmlFor="propertyValue" className="block text-sm font-medium text-gray-700 mb-2">
+                  Property Value
                 </Label>
                 <Input
-                  id="currentValue"
+                  id="propertyValue"
                   type="number"
                   placeholder="500000"
-                  value={exchangeData.currentValue}
-                  onChange={(e) => setExchangeData({...exchangeData, currentValue: e.target.value})}
+                  value={capRateData.propertyValue}
+                  onChange={(e) => setCapRateData({...capRateData, propertyValue: e.target.value})}
                   className="focus:ring-2 focus:ring-maroon-500 focus:border-transparent"
                 />
               </div>
               
               <div>
-                <Label htmlFor="originalPrice" className="block text-sm font-medium text-gray-700 mb-2">
-                  Original Purchase Price
+                <Label htmlFor="annualIncome" className="block text-sm font-medium text-gray-700 mb-2">
+                  Annual Rental Income
                 </Label>
                 <Input
-                  id="originalPrice"
+                  id="annualIncome"
                   type="number"
-                  placeholder="300000"
-                  value={exchangeData.originalPrice}
-                  onChange={(e) => setExchangeData({...exchangeData, originalPrice: e.target.value})}
+                  placeholder="60000"
+                  value={capRateData.annualIncome}
+                  onChange={(e) => setCapRateData({...capRateData, annualIncome: e.target.value})}
                   className="focus:ring-2 focus:ring-maroon-500 focus:border-transparent"
                 />
               </div>
               
               <div>
-                <Label htmlFor="depreciation" className="block text-sm font-medium text-gray-700 mb-2">
-                  Depreciation Taken
+                <Label htmlFor="annualExpenses" className="block text-sm font-medium text-gray-700 mb-2">
+                  Annual Operating Expenses
                 </Label>
                 <Input
-                  id="depreciation"
+                  id="annualExpenses"
                   type="number"
-                  placeholder="50000"
-                  value={exchangeData.depreciation}
-                  onChange={(e) => setExchangeData({...exchangeData, depreciation: e.target.value})}
+                  placeholder="15000"
+                  value={capRateData.annualExpenses}
+                  onChange={(e) => setCapRateData({...capRateData, annualExpenses: e.target.value})}
                   className="focus:ring-2 focus:ring-maroon-500 focus:border-transparent"
                 />
               </div>
               
               <Button 
-                onClick={calculateExchangeSavings}
+                onClick={calculateCapRate}
                 className="w-full bg-maroon-500 hover:bg-maroon-600 text-white py-4 px-6 font-semibold transition-colors duration-200 border-2 border-maroon-500 hover:border-maroon-600 shadow-lg hover:shadow-xl"
               >
-                Calculate Tax Savings
+                Calculate Cap Rate
               </Button>
               
-              {exchangeResults && (
-                <div className="mt-6 p-4 bg-maroon-50 rounded-lg">
-                  <div className="text-center">
+              {capRateResults && (
+                <div className="mt-6 grid grid-cols-2 gap-4">
+                  <div className="p-4 bg-maroon-50 rounded-lg text-center">
                     <div className="text-3xl font-bold text-maroon-500 mb-2">
-                      ${exchangeResults.taxSavings.toLocaleString()}
+                      {capRateResults.capRate.toFixed(2)}%
                     </div>
-                    <div className="text-sm text-gray-600">Estimated Tax Savings</div>
+                    <div className="text-sm text-gray-600">Cap Rate</div>
+                  </div>
+                  <div className="p-4 bg-maroon-50 rounded-lg text-center">
+                    <div className="text-3xl font-bold text-maroon-500 mb-2">
+                      ${capRateResults.noi.toLocaleString()}
+                    </div>
+                    <div className="text-sm text-gray-600">Net Operating Income</div>
                   </div>
                 </div>
               )}
