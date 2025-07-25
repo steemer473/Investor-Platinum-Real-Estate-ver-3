@@ -37,7 +37,7 @@ export default function ContactSection() {
             <h3 className="font-playfair text-2xl font-semibold text-gray-900 mb-6">Get in Touch</h3>
             <iframe
               src="https://api.levelplaydigital.com/widget/form/QEyezGBEs2GQ617GFKX4"
-              style={{ width: '100%', height: '600px', border: 'none', borderRadius: '4px' }}
+              className="w-full border-none rounded-[4px] h-96 sm:h-[420px] lg:h-[480px]"
               id="inline-QEyezGBEs2GQ617GFKX4" 
               data-layout="{'id':'INLINE'}"
               data-trigger-type="alwaysShow"
