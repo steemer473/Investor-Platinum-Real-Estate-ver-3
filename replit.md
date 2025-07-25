@@ -139,3 +139,4 @@ The application uses a PostgreSQL database with three main tables:
 - **Booking Integration**: Updated navigation and contact section buttons to redirect to Level Play Digital booking widget
 - **Contact Section Consistency**: Fixed heading styling consistency across all contact section components
 - **CRM Form Integration**: Replaced custom contact form with embedded Level Play Digital form for direct CRM integration
+- **Form Optimization**: Implemented responsive iframe heights (384px mobile, 420px tablet, 480px desktop) and optimized heading positioning
