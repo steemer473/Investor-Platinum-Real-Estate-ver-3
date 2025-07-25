@@ -133,7 +133,13 @@ export default function Footer() {
             <ul className="space-y-3 text-gray-300">
               <li>
                 <button 
-                  onClick={() => scrollToSection('calculators')}
+                  onClick={() => {
+                    if (window.location.pathname !== '/') {
+                      window.location.href = '/#calculators';
+                    } else {
+                      scrollToSection('calculators');
+                    }
+                  }}
                   className="hover:text-maroon-300 transition-colors duration-200 text-left"
                 >
                   Investment Calculators
@@ -141,7 +147,13 @@ export default function Footer() {
               </li>
               <li>
                 <button 
-                  onClick={() => scrollToSection('insights')}
+                  onClick={() => {
+                    if (window.location.pathname !== '/') {
+                      window.location.href = '/#insights';
+                    } else {
+                      scrollToSection('insights');
+                    }
+                  }}
                   className="hover:text-maroon-300 transition-colors duration-200 text-left"
                 >
                   Market Insights
@@ -165,7 +177,13 @@ export default function Footer() {
               </li>
               <li>
                 <button 
-                  onClick={() => scrollToSection('contact')}
+                  onClick={() => {
+                    if (window.location.pathname !== '/') {
+                      window.location.href = '/#contact';
+                    } else {
+                      scrollToSection('contact');
+                    }
+                  }}
                   className="hover:text-maroon-300 transition-colors duration-200 text-left"
                 >
                   Contact Us
@@ -180,8 +198,28 @@ export default function Footer() {
         <div className="border-t border-gray-800 mt-12 pt-8 text-center">
           <p className="text-gray-400">
             &copy; 2024 Platinum Real Estate Investment Advisory. All rights reserved. | 
-            <button className="hover:text-maroon-300 transition-colors duration-200 ml-1">Privacy Policy</button> | 
-            <button className="hover:text-maroon-300 transition-colors duration-200 ml-1">Terms of Service</button>
+            <Link 
+              href="/privacy-policy" 
+              className="hover:text-maroon-300 transition-colors duration-200 ml-1"
+              onClick={() => {
+                setTimeout(() => {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 100);
+              }}
+            >
+              Privacy Policy
+            </Link> | 
+            <Link 
+              href="/terms-of-service" 
+              className="hover:text-maroon-300 transition-colors duration-200 ml-1"
+              onClick={() => {
+                setTimeout(() => {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 100);
+              }}
+            >
+              Terms of Service
+            </Link>
           </p>
         </div>
       </div>
