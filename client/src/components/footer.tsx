@@ -1,12 +1,32 @@
 import { Facebook, Linkedin, Twitter } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 
 export default function Footer() {
+  const [location, setLocation] = useLocation();
+
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const scrollToSectionFromAnyPage = (sectionId: string) => {
+    if (location !== '/') {
+      // Navigate to homepage using Wouter
+      setLocation('/');
+      
+      // Wait for navigation and page render, then scroll to section
+      setTimeout(() => {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 300);
+    } else {
+      // Already on homepage, scroll directly
+      scrollToSection(sectionId);
     }
   };
 
@@ -133,13 +153,7 @@ export default function Footer() {
             <ul className="space-y-3 text-gray-300">
               <li>
                 <button 
-                  onClick={() => {
-                    if (window.location.pathname !== '/') {
-                      window.location.href = '/#calculators';
-                    } else {
-                      scrollToSection('calculators');
-                    }
-                  }}
+                  onClick={() => scrollToSectionFromAnyPage('calculators')}
                   className="hover:text-maroon-300 transition-colors duration-200 text-left"
                 >
                   Investment Calculators
@@ -147,13 +161,7 @@ export default function Footer() {
               </li>
               <li>
                 <button 
-                  onClick={() => {
-                    if (window.location.pathname !== '/') {
-                      window.location.href = '/#insights';
-                    } else {
-                      scrollToSection('insights');
-                    }
-                  }}
+                  onClick={() => scrollToSectionFromAnyPage('insights')}
                   className="hover:text-maroon-300 transition-colors duration-200 text-left"
                 >
                   Market Insights
@@ -177,13 +185,7 @@ export default function Footer() {
               </li>
               <li>
                 <button 
-                  onClick={() => {
-                    if (window.location.pathname !== '/') {
-                      window.location.href = '/#contact';
-                    } else {
-                      scrollToSection('contact');
-                    }
-                  }}
+                  onClick={() => scrollToSectionFromAnyPage('contact')}
                   className="hover:text-maroon-300 transition-colors duration-200 text-left"
                 >
                   Contact Us
