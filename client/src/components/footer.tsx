@@ -73,36 +73,56 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => scrollToSection('services')}
-                  className="hover:text-maroon-300 transition-colors duration-200 text-left"
+                <Link 
+                  href="/services/1031-exchange-advisory"
+                  className="hover:text-maroon-300 transition-colors duration-200 text-left block"
+                  onClick={() => {
+                    setTimeout(() => {
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }, 100);
+                  }}
                 >
                   1031 Exchange Advisory
-                </button>
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => scrollToSection('services')}
-                  className="hover:text-maroon-300 transition-colors duration-200 text-left"
+                <Link 
+                  href="/services/buyer-services-for-investors"
+                  className="hover:text-maroon-300 transition-colors duration-200 text-left block"
+                  onClick={() => {
+                    setTimeout(() => {
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }, 100);
+                  }}
                 >
                   Buyer Services
-                </button>
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => scrollToSection('services')}
-                  className="hover:text-maroon-300 transition-colors duration-200 text-left"
+                <Link 
+                  href="/services/portfolio-advisory-strategy"
+                  className="hover:text-maroon-300 transition-colors duration-200 text-left block"
+                  onClick={() => {
+                    setTimeout(() => {
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }, 100);
+                  }}
                 >
                   Portfolio Strategy
-                </button>
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => scrollToSection('services')}
-                  className="hover:text-maroon-300 transition-colors duration-200 text-left"
+                <Link 
+                  href="/services/property-management"
+                  className="hover:text-maroon-300 transition-colors duration-200 text-left block"
+                  onClick={() => {
+                    setTimeout(() => {
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }, 100);
+                  }}
                 >
                   Property Management
-                </button>
+                </Link>
               </li>
             </ul>
           </div>
