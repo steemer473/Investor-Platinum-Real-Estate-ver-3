@@ -35,7 +35,7 @@ export default function ContactSection() {
           {/* Embedded Form */}
           <div className="bg-maroon-50 rounded-2xl p-8 border border-maroon-200 flex flex-col">
             <h3 className="font-playfair text-2xl font-semibold text-gray-900 mb-6">Get in Touch</h3>
-            <div className="flex-1 flex items-center justify-center" style={{ minHeight: '600px' }}>
+            <div className="flex-1 flex items-center" style={{ minHeight: '600px' }}>
               <iframe
                 src="https://api.levelplaydigital.com/widget/form/QEyezGBEs2GQ617GFKX4"
                 style={{ width: '100%', height: '600px', border: 'none', borderRadius: '4px' }}
