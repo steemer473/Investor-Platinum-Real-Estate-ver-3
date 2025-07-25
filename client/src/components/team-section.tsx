@@ -1,5 +1,6 @@
 import { Award, TrendingUp, BookOpen, Users, Home, Settings, GraduationCap, ArrowRightLeft } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import lutherHeadshot from "@assets/luther-ragsdale-headshot_1753407088101.jpeg";
 
 export default function TeamSection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -106,9 +107,15 @@ export default function TeamSection() {
               <div className="flex justify-center lg:justify-end">
                 <div className="relative">
                   <img 
-                    src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=600" 
-                    alt="Luther Ragsdale - Founder & CEO"
+                    src={lutherHeadshot} 
+                    alt="Luther Ragsdale - Founder & CEO of Platinum Real Estate Investment Advisory"
                     className="w-80 h-96 object-cover rounded-2xl shadow-2xl"
+                    loading="lazy"
+                    decoding="async"
+                    style={{ 
+                      aspectRatio: '5/6',
+                      objectPosition: 'center top'
+                    }}
                   />
                   <div className="absolute -bottom-4 -right-4 bg-maroon-600 text-white p-4 rounded-xl shadow-lg">
                     <p className="font-bold text-sm">30+ Years</p>
