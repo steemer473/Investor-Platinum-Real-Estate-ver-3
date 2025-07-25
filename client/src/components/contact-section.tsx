@@ -207,7 +207,7 @@ export default function ContactSection() {
                   </div>
                   <div>
                     <div className="font-semibold text-gray-900">Office</div>
-                    <div className="text-gray-600">3330 Cumberland Boulevard Southeast</div>
+                    <div className="text-gray-600">3330 Cumberland Boulevard SE, Suite 500, Atlanta, GA 30339</div>
                   </div>
                 </div>
               </div>
@@ -219,7 +219,7 @@ export default function ContactSection() {
               <div className="space-y-2 text-gray-600">
                 <div className="flex justify-between">
                   <span>Monday - Saturday</span>
-                  <span>9:00am - 8:00pm</span>
+                  <span>9:00am - 8:00pm EST</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Sunday</span>
@@ -229,7 +229,7 @@ export default function ContactSection() {
             </div>
 
             {/* Quick Calendar Booking */}
-            <div className="bg-maroon-50 rounded-xl p-6">
+            <div className="bg-maroon-50 rounded-xl p-6 border border-maroon-200">
               <h4 className="font-semibold text-gray-900 mb-4">Quick Calendar Booking</h4>
               <p className="text-gray-600 mb-4">Skip the form and book directly on our calendar</p>
               <Button className="w-full bg-maroon-500 hover:bg-maroon-600 text-white py-3 px-6 font-semibold transition-colors duration-200">
