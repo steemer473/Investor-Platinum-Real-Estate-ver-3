@@ -20,12 +20,18 @@ export default function CalculatorsSection() {
   const [capRateResults, setCapRateResults] = useState<{capRate: number, noi: number} | null>(null);
   const [roiResults, setRoiResults] = useState<{cashOnCash: number, annualCashFlow: number} | null>(null);
 
+  const [capRateTimeframe, setCapRateTimeframe] = useState<'monthly' | 'annual'>('annual');
+
   const calculateCapRate = () => {
     const propertyValue = parseFloat(capRateData.propertyValue) || 0;
-    const annualIncome = parseFloat(capRateData.annualIncome) || 0;
-    const annualExpenses = parseFloat(capRateData.annualExpenses) || 0;
+    const income = parseFloat(capRateData.annualIncome) || 0;
+    const expenses = parseFloat(capRateData.annualExpenses) || 0;
     
-    if (propertyValue > 0 && annualIncome > 0) {
+    if (propertyValue > 0 && income > 0) {
+      // Convert to annual if inputs are monthly
+      const annualIncome = capRateTimeframe === 'monthly' ? income * 12 : income;
+      const annualExpenses = capRateTimeframe === 'monthly' ? expenses * 12 : expenses;
+      
       const noi = annualIncome - annualExpenses; // Net Operating Income
       const capRate = (noi / propertyValue) * 100;
       setCapRateResults({ capRate: capRate, noi: noi });
@@ -70,9 +76,37 @@ export default function CalculatorsSection() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
+              {/* Timeframe Switch */}
+              <div className="flex justify-center mb-4">
+                <div className="flex bg-gray-100 rounded-lg p-1">
+                  <button
+                    type="button"
+                    onClick={() => setCapRateTimeframe('monthly')}
+                    className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                      capRateTimeframe === 'monthly' 
+                        ? 'bg-maroon-500 text-white' 
+                        : 'text-gray-500 hover:text-gray-700'
+                    }`}
+                  >
+                    Monthly
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCapRateTimeframe('annual')}
+                    className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                      capRateTimeframe === 'annual' 
+                        ? 'bg-maroon-500 text-white' 
+                        : 'text-gray-500 hover:text-gray-700'
+                    }`}
+                  >
+                    Annual
+                  </button>
+                </div>
+              </div>
+
               <div>
                 <Label htmlFor="propertyValue" className="block text-sm font-medium text-gray-700 mb-2">
-                  Property Value
+                  Property Purchase Price
                 </Label>
                 <Input
                   id="propertyValue"
@@ -86,12 +120,12 @@ export default function CalculatorsSection() {
               
               <div>
                 <Label htmlFor="annualIncome" className="block text-sm font-medium text-gray-700 mb-2">
-                  Annual Rental Income
+                  {capRateTimeframe === 'monthly' ? 'Monthly' : 'Annual'} Rental Income
                 </Label>
                 <Input
                   id="annualIncome"
                   type="number"
-                  placeholder="60000"
+                  placeholder={capRateTimeframe === 'monthly' ? '5000' : '60000'}
                   value={capRateData.annualIncome}
                   onChange={(e) => setCapRateData({...capRateData, annualIncome: e.target.value})}
                   className="focus:ring-2 focus:ring-maroon-500 focus:border-transparent"
@@ -100,12 +134,12 @@ export default function CalculatorsSection() {
               
               <div>
                 <Label htmlFor="annualExpenses" className="block text-sm font-medium text-gray-700 mb-2">
-                  Annual Operating Expenses
+                  {capRateTimeframe === 'monthly' ? 'Monthly' : 'Annual'} Operating Expenses
                 </Label>
                 <Input
                   id="annualExpenses"
                   type="number"
-                  placeholder="15000"
+                  placeholder={capRateTimeframe === 'monthly' ? '1250' : '15000'}
                   value={capRateData.annualExpenses}
                   onChange={(e) => setCapRateData({...capRateData, annualExpenses: e.target.value})}
                   className="focus:ring-2 focus:ring-maroon-500 focus:border-transparent"
