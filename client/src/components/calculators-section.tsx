@@ -22,6 +22,38 @@ export default function CalculatorsSection() {
 
   const [capRateTimeframe, setCapRateTimeframe] = useState<'monthly' | 'annual'>('annual');
 
+  const switchTimeframe = (newTimeframe: 'monthly' | 'annual') => {
+    if (newTimeframe !== capRateTimeframe) {
+      const currentIncome = parseFloat(capRateData.annualIncome) || 0;
+      const currentExpenses = parseFloat(capRateData.annualExpenses) || 0;
+
+      let newIncome: string;
+      let newExpenses: string;
+
+      if (newTimeframe === 'monthly' && capRateTimeframe === 'annual') {
+        // Convert from annual to monthly
+        newIncome = currentIncome > 0 ? (currentIncome / 12).toString() : '';
+        newExpenses = currentExpenses > 0 ? (currentExpenses / 12).toString() : '';
+      } else if (newTimeframe === 'annual' && capRateTimeframe === 'monthly') {
+        // Convert from monthly to annual
+        newIncome = currentIncome > 0 ? (currentIncome * 12).toString() : '';
+        newExpenses = currentExpenses > 0 ? (currentExpenses * 12).toString() : '';
+      } else {
+        newIncome = capRateData.annualIncome;
+        newExpenses = capRateData.annualExpenses;
+      }
+
+      setCapRateData({
+        ...capRateData,
+        annualIncome: newIncome,
+        annualExpenses: newExpenses
+      });
+      
+      setCapRateTimeframe(newTimeframe);
+      setCapRateResults(null); // Clear results when switching
+    }
+  };
+
   const calculateCapRate = () => {
     const propertyValue = parseFloat(capRateData.propertyValue) || 0;
     const income = parseFloat(capRateData.annualIncome) || 0;
@@ -81,7 +113,7 @@ export default function CalculatorsSection() {
                 <div className="flex bg-gray-100 rounded-lg p-1">
                   <button
                     type="button"
-                    onClick={() => setCapRateTimeframe('monthly')}
+                    onClick={() => switchTimeframe('monthly')}
                     className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
                       capRateTimeframe === 'monthly' 
                         ? 'bg-maroon-500 text-white' 
@@ -92,7 +124,7 @@ export default function CalculatorsSection() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setCapRateTimeframe('annual')}
+                    onClick={() => switchTimeframe('annual')}
                     className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
                       capRateTimeframe === 'annual' 
                         ? 'bg-maroon-500 text-white' 
