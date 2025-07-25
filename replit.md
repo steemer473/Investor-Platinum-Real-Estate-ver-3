@@ -138,3 +138,4 @@ The application uses a PostgreSQL database with three main tables:
 - **Calculator Enhancement**: Replaced 1031 Exchange calculator with Cap Rate calculator featuring monthly/annual mode switching and automatic value conversion
 - **Booking Integration**: Updated navigation and contact section buttons to redirect to Level Play Digital booking widget
 - **Contact Section Consistency**: Fixed heading styling consistency across all contact section components
+- **CRM Form Integration**: Replaced custom contact form with embedded Level Play Digital form for direct CRM integration
