@@ -14,6 +14,7 @@ import PortfolioAdvisoryStrategy from "@/pages/services/portfolio-advisory-strat
 import PropertyManagement from "@/pages/services/property-management";
 import PrivacyPolicy from "@/pages/privacy-policy";
 import TermsOfService from "@/pages/terms-of-service";
+import ThankYou from "@/pages/thank-you";
 
 function Router() {
   return (
@@ -27,6 +28,7 @@ function Router() {
       <Route path="/services/property-management" component={PropertyManagement} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/terms-of-service" component={TermsOfService} />
+      <Route path="/thank-you" component={ThankYou} />
       <Route component={NotFound} />
     </Switch>
   );
