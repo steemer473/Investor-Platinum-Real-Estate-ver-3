@@ -232,7 +232,10 @@ export default function ContactSection() {
             <div className="bg-maroon-50 rounded-xl p-6 border border-maroon-200">
               <h4 className="font-semibold text-gray-900 mb-4">Quick Calendar Booking</h4>
               <p className="text-gray-600 mb-4">Skip the form and book directly on our calendar</p>
-              <Button className="w-full bg-maroon-500 hover:bg-maroon-600 text-white py-3 px-6 font-semibold transition-colors duration-200">
+              <Button 
+                onClick={() => window.open('https://api.levelplaydigital.com/widget/booking/vxe0N1NPwa6Fnc4fbDpO', '_blank')}
+                className="w-full bg-maroon-500 hover:bg-maroon-600 text-white py-3 px-6 font-semibold transition-colors duration-200"
+              >
                 View Available Times
               </Button>
             </div>
