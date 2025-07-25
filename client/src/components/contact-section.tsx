@@ -215,7 +215,7 @@ export default function ContactSection() {
 
             {/* Office Hours */}
             <div className="bg-maroon-50 rounded-xl p-6 border border-maroon-200">
-              <h3 className="font-semibold text-gray-900 mb-4">Office Hours</h3>
+              <h3 className="font-playfair text-2xl font-semibold text-gray-900 mb-6">Office Hours</h3>
               <div className="space-y-2 text-gray-600">
                 <div className="flex justify-between">
                   <span>Monday - Saturday</span>
@@ -230,8 +230,8 @@ export default function ContactSection() {
 
             {/* Quick Calendar Booking */}
             <div className="bg-maroon-50 rounded-xl p-6 border border-maroon-200">
-              <h3 className="font-semibold text-gray-900 mb-4">Quick Calendar Booking</h3>
-              <p className="text-gray-600 mb-4">Skip the form and book directly on our calendar</p>
+              <h3 className="font-playfair text-2xl font-semibold text-gray-900 mb-6">Quick Calendar Booking</h3>
+              <p className="text-gray-600 mb-6">Skip the form and book directly on our calendar</p>
               <Button 
                 onClick={() => window.open('https://api.levelplaydigital.com/widget/booking/vxe0N1NPwa6Fnc4fbDpO', '_blank')}
                 className="w-full bg-maroon-500 hover:bg-maroon-600 text-white py-3 px-6 font-semibold transition-colors duration-200"
