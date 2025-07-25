@@ -34,7 +34,7 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Embedded Form */}
           <div className="bg-maroon-50 rounded-2xl p-8 border border-maroon-200">
-            <h3 className="font-playfair text-2xl font-semibold text-gray-900 mb-6">Get in Touch</h3>
+            <h3 className="font-playfair text-2xl font-semibold text-gray-900 mb-2">Get in Touch</h3>
             <iframe
               src="https://api.levelplaydigital.com/widget/form/QEyezGBEs2GQ617GFKX4"
               className="w-full border-none rounded-[4px] h-96 sm:h-[420px] lg:h-[480px]"
