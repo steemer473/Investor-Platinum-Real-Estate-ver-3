@@ -6,10 +6,7 @@ import { Link } from "wouter";
 
 export default function PropertyManagement() {
   const scrollToContact = () => {
-    const element = document.getElementById('contact');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    window.location.href = '/#contact';
   };
 
   return (
