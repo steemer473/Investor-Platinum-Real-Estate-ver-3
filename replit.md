@@ -148,3 +148,4 @@ The application uses a PostgreSQL database with three main tables:
 - **Cash Flow Calculator**: Replaced ROI calculator with comprehensive Cash Flow calculator featuring vacancy rates, mortgage payments, and color-coded results
 - **Service Image Update**: Replaced Portfolio Advisory service placeholder with professional real estate technology image on both services section and dedicated service page
 - **Portfolio Advisory Booking**: Updated both buttons on Portfolio Advisory & Strategy page to redirect to Level Play Digital booking widget (vxe0N1NPwa6Fnc4fbDpO)
+- **Button Contact Redirects**: Added contact section scroll functionality to Property Management and Off-Market Investor Sales page buttons

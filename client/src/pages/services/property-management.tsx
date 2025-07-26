@@ -187,6 +187,7 @@ export default function PropertyManagement() {
             Let our professional management team handle the details while you enjoy the returns.
           </p>
           <Button 
+            onClick={scrollToContact}
             className="bg-white text-maroon-500 hover:bg-gray-100 px-8 py-3 text-lg font-semibold"
           >
             Get Management Proposal

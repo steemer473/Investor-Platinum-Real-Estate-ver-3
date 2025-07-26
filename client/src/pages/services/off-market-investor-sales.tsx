@@ -149,6 +149,7 @@ export default function OffMarketInvestorSales() {
             Get a cash offer from our investor network within 24 hours.
           </p>
           <Button 
+            onClick={scrollToContact}
             className="bg-white text-maroon-500 hover:bg-gray-100 px-8 py-3 text-lg font-semibold"
           >
             Request Cash Offer
