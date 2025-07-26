@@ -28,7 +28,7 @@ export default function LeadCaptureSection() {
         </p>
 
         {/* Embedded Lead Capture Form */}
-        <div className="bg-white rounded-2xl p-8 shadow-2xl max-w-2xl mx-auto border border-maroon-200">
+        <div className="bg-white rounded-2xl p-8 shadow-2xl max-w-4xl mx-auto border border-maroon-200">
           <iframe
             src="https://api.levelplaydigital.com/widget/form/g6wc4fsaPX0wbpXQ1DQz"
             className="w-full border-none rounded-[4px] h-96 sm:h-[420px] lg:h-[480px]"

@@ -144,3 +144,4 @@ The application uses a PostgreSQL database with three main tables:
 - **Professional 404 Page**: Created branded 404 error page with navigation options and popular page links for better user retention
 - **Phone Number Update**: Updated all contact numbers to +1 (470) 740-9300 across contact, thank you, and 404 pages
 - **Market Insights Navigation**: Updated "Book Your Strategy Session" button to scroll to contact section for direct form access
+- **Mailing List Form Integration**: Replaced homepage lead capture with Level Play Digital "Real Estate Investor Mailing List" embedded form with wider container styling
