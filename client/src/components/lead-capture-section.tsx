@@ -52,7 +52,7 @@ export default function LeadCaptureSection() {
         <div className="bg-white rounded-2xl p-8 shadow-2xl max-w-4xl mx-auto border border-maroon-200">
           <iframe
             src="https://api.levelplaydigital.com/widget/form/g6wc4fsaPX0wbpXQ1DQz"
-            className="w-full border-none rounded-[4px] h-80 sm:h-[350px] lg:h-[400px]"
+            className="w-full border-none rounded-[4px] h-96 sm:h-[450px] lg:h-[500px]"
             id="inline-g6wc4fsaPX0wbpXQ1DQz" 
             data-layout="{'id':'INLINE'}"
             data-trigger-type="alwaysShow"
@@ -66,10 +66,9 @@ export default function LeadCaptureSection() {
             data-layout-iframe-id="inline-g6wc4fsaPX0wbpXQ1DQz"
             data-form-id="g6wc4fsaPX0wbpXQ1DQz"
             title="Real Estate Investor Mailing List"
+            scrolling="no"
             style={{
-              overflow: 'hidden',
-              scrollbarWidth: 'none',
-              msOverflowStyle: 'none'
+              overflow: 'hidden'
             }}
           />
           
