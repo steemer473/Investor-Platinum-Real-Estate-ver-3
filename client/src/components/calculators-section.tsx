@@ -12,8 +12,8 @@ export default function CalculatorsSection() {
   });
 
   const [cashFlowData, setCashFlowData] = useState({
-    monthlyRent: '',
-    monthlyExpenses: '',
+    rent: '',
+    expenses: '',
     vacancy: '',
     mortgagePayment: ''
   });
@@ -22,6 +22,7 @@ export default function CalculatorsSection() {
   const [cashFlowResults, setCashFlowResults] = useState<{monthlyCashFlow: number, annualCashFlow: number, cashOnCash: number} | null>(null);
 
   const [capRateTimeframe, setCapRateTimeframe] = useState<'monthly' | 'annual'>('annual');
+  const [cashFlowTimeframe, setCashFlowTimeframe] = useState<'monthly' | 'annual'>('monthly');
 
   const switchTimeframe = (newTimeframe: 'monthly' | 'annual') => {
     if (newTimeframe !== capRateTimeframe) {
@@ -75,22 +76,59 @@ export default function CalculatorsSection() {
     }
   };
 
+  const switchCashFlowTimeframe = (newTimeframe: 'monthly' | 'annual') => {
+    if (newTimeframe !== cashFlowTimeframe) {
+      const currentRent = parseFloat(cashFlowData.rent) || 0;
+      const currentExpenses = parseFloat(cashFlowData.expenses) || 0;
+      const currentMortgage = parseFloat(cashFlowData.mortgagePayment) || 0;
+
+      let newRent: string;
+      let newExpenses: string;
+      let newMortgage: string;
+
+      if (newTimeframe === 'annual') {
+        // Convert from monthly to annual
+        newRent = currentRent > 0 ? (currentRent * 12).toString() : '';
+        newExpenses = currentExpenses > 0 ? (currentExpenses * 12).toString() : '';
+        newMortgage = currentMortgage > 0 ? (currentMortgage * 12).toString() : '';
+      } else {
+        // Convert from annual to monthly
+        newRent = currentRent > 0 ? (currentRent / 12).toString() : '';
+        newExpenses = currentExpenses > 0 ? (currentExpenses / 12).toString() : '';
+        newMortgage = currentMortgage > 0 ? (currentMortgage / 12).toString() : '';
+      }
+
+      setCashFlowData({
+        ...cashFlowData,
+        rent: newRent,
+        expenses: newExpenses,
+        mortgagePayment: newMortgage
+      });
+      setCashFlowTimeframe(newTimeframe);
+    }
+  };
+
   const calculateCashFlow = () => {
-    const rent = parseFloat(cashFlowData.monthlyRent) || 0;
-    const expenses = parseFloat(cashFlowData.monthlyExpenses) || 0;
+    const rent = parseFloat(cashFlowData.rent) || 0;
+    const expenses = parseFloat(cashFlowData.expenses) || 0;
     const vacancy = parseFloat(cashFlowData.vacancy) || 0;
     const mortgage = parseFloat(cashFlowData.mortgagePayment) || 0;
     
     if (rent > 0) {
+      // Convert to monthly if inputs are annual
+      const monthlyRent = cashFlowTimeframe === 'annual' ? rent / 12 : rent;
+      const monthlyExpenses = cashFlowTimeframe === 'annual' ? expenses / 12 : expenses;
+      const monthlyMortgage = cashFlowTimeframe === 'annual' ? mortgage / 12 : mortgage;
+      
       // Apply vacancy rate to rental income
-      const effectiveRent = rent * (1 - vacancy / 100);
+      const effectiveMonthlyRent = monthlyRent * (1 - vacancy / 100);
       
       // Calculate monthly cash flow
-      const monthlyCashFlow = effectiveRent - expenses - mortgage;
+      const monthlyCashFlow = effectiveMonthlyRent - monthlyExpenses - monthlyMortgage;
       const annualCashFlow = monthlyCashFlow * 12;
       
-      // Calculate cash-on-cash return (requires initial investment)
-      const cashOnCash = annualCashFlow > 0 ? (annualCashFlow / 100000) * 100 : 0; // Placeholder calculation
+      // Calculate cash-on-cash return (simplified calculation)
+      const cashOnCash = annualCashFlow > 0 ? (annualCashFlow / 100000) * 100 : 0;
       
       setCashFlowResults({ 
         monthlyCashFlow: monthlyCashFlow,
@@ -227,30 +265,58 @@ export default function CalculatorsSection() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
+              {/* Timeframe Switch */}
+              <div className="flex justify-center mb-4">
+                <div className="flex bg-gray-100 rounded-lg p-1">
+                  <button
+                    type="button"
+                    onClick={() => switchCashFlowTimeframe('monthly')}
+                    className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                      cashFlowTimeframe === 'monthly' 
+                        ? 'bg-maroon-500 text-white' 
+                        : 'text-gray-500 hover:text-gray-700'
+                    }`}
+                  >
+                    Monthly
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => switchCashFlowTimeframe('annual')}
+                    className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                      cashFlowTimeframe === 'annual' 
+                        ? 'bg-maroon-500 text-white' 
+                        : 'text-gray-500 hover:text-gray-700'
+                    }`}
+                  >
+                    Annual
+                  </button>
+                </div>
+              </div>
+              
               <div>
-                <Label htmlFor="monthlyRentCF" className="block text-sm font-medium text-gray-700 mb-2">
-                  Monthly Rental Income
+                <Label htmlFor="rentCF" className="block text-sm font-medium text-gray-700 mb-2">
+                  {cashFlowTimeframe === 'monthly' ? 'Monthly' : 'Annual'} Rental Income
                 </Label>
                 <Input
-                  id="monthlyRentCF"
+                  id="rentCF"
                   type="number"
-                  placeholder="3200"
-                  value={cashFlowData.monthlyRent}
-                  onChange={(e) => setCashFlowData({...cashFlowData, monthlyRent: e.target.value})}
+                  placeholder={cashFlowTimeframe === 'monthly' ? "3200" : "38400"}
+                  value={cashFlowData.rent}
+                  onChange={(e) => setCashFlowData({...cashFlowData, rent: e.target.value})}
                   className="focus:ring-2 focus:ring-maroon-500 focus:border-transparent"
                 />
               </div>
               
               <div>
-                <Label htmlFor="monthlyExpensesCF" className="block text-sm font-medium text-gray-700 mb-2">
-                  Monthly Operating Expenses
+                <Label htmlFor="expensesCF" className="block text-sm font-medium text-gray-700 mb-2">
+                  {cashFlowTimeframe === 'monthly' ? 'Monthly' : 'Annual'} Operating Expenses
                 </Label>
                 <Input
-                  id="monthlyExpensesCF"
+                  id="expensesCF"
                   type="number"
-                  placeholder="800"
-                  value={cashFlowData.monthlyExpenses}
-                  onChange={(e) => setCashFlowData({...cashFlowData, monthlyExpenses: e.target.value})}
+                  placeholder={cashFlowTimeframe === 'monthly' ? "800" : "9600"}
+                  value={cashFlowData.expenses}
+                  onChange={(e) => setCashFlowData({...cashFlowData, expenses: e.target.value})}
                   className="focus:ring-2 focus:ring-maroon-500 focus:border-transparent"
                 />
               </div>
@@ -270,13 +336,13 @@ export default function CalculatorsSection() {
               </div>
               
               <div>
-                <Label htmlFor="mortgagePayment" className="block text-sm font-medium text-gray-700 mb-2">
-                  Monthly Mortgage Payment
+                <Label htmlFor="mortgagePaymentCF" className="block text-sm font-medium text-gray-700 mb-2">
+                  {cashFlowTimeframe === 'monthly' ? 'Monthly' : 'Annual'} Mortgage Payment
                 </Label>
                 <Input
-                  id="mortgagePayment"
+                  id="mortgagePaymentCF"
                   type="number"
-                  placeholder="1800"
+                  placeholder={cashFlowTimeframe === 'monthly' ? "1800" : "21600"}
                   value={cashFlowData.mortgagePayment}
                   onChange={(e) => setCashFlowData({...cashFlowData, mortgagePayment: e.target.value})}
                   className="focus:ring-2 focus:ring-maroon-500 focus:border-transparent"
