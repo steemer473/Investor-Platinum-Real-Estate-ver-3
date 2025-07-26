@@ -126,8 +126,8 @@ export default function NotFound() {
               Need immediate assistance?
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm">
-              <a href="tel:+16788558203" className="text-maroon-600 hover:underline font-medium">
-                Call: (678) 855-8203
+              <a href="tel:+14707409300" className="text-maroon-600 hover:underline font-medium">
+                Call: +1 (470) 740-9300
               </a>
               <span className="hidden sm:inline text-gray-300">|</span>
               <a href="mailto:admin@platinumrealestate.com" className="text-maroon-600 hover:underline font-medium">

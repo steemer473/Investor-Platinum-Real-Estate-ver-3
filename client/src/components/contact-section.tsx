@@ -65,7 +65,7 @@ export default function ContactSection() {
                   </div>
                   <div>
                     <div className="font-semibold text-gray-900">Phone</div>
-                    <div className="text-gray-600">(678) 855-8203</div>
+                    <div className="text-gray-600">+1 (470) 740-9300</div>
                   </div>
                 </div>
                 <div className="flex items-center space-x-4">

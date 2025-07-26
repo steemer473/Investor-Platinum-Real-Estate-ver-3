@@ -107,11 +107,11 @@ export default function ThankYou() {
                 Have urgent questions? Speak with our team right away.
               </p>
               <Button 
-                onClick={() => window.open('tel:+16788558203')}
+                onClick={() => window.open('tel:+14707409300')}
                 variant="outline" 
                 className="w-full border-maroon-200 text-maroon-600 hover:bg-maroon-50"
               >
-                (678) 855-8203
+                +1 (470) 740-9300
               </Button>
             </div>
           </div>
@@ -137,8 +137,8 @@ export default function ThankYou() {
                 admin@platinumrealestate.com
               </a>{" "}
               or call{" "}
-              <a href="tel:+16788558203" className="text-maroon-600 hover:underline">
-                (678) 855-8203
+              <a href="tel:+14707409300" className="text-maroon-600 hover:underline">
+                +1 (470) 740-9300
               </a>
             </p>
           </div>
