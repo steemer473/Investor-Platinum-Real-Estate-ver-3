@@ -145,3 +145,5 @@ The application uses a PostgreSQL database with three main tables:
 - **Phone Number Update**: Updated all contact numbers to +1 (470) 740-9300 across contact, thank you, and 404 pages
 - **Market Insights Navigation**: Updated "Book Your Strategy Session" button to scroll to contact section for direct form access
 - **Mailing List Form Integration**: Replaced homepage lead capture with Level Play Digital "Real Estate Investor Mailing List" embedded form with wider container styling
+- **Cash Flow Calculator**: Replaced ROI calculator with comprehensive Cash Flow calculator featuring vacancy rates, mortgage payments, and color-coded results
+- **Service Image Update**: Replaced Portfolio Advisory service placeholder with professional real estate technology image

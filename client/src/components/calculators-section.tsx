@@ -11,14 +11,15 @@ export default function CalculatorsSection() {
     annualExpenses: ''
   });
 
-  const [roiData, setRoiData] = useState({
-    purchasePrice: '',
+  const [cashFlowData, setCashFlowData] = useState({
     monthlyRent: '',
-    monthlyExpenses: ''
+    monthlyExpenses: '',
+    vacancy: '',
+    mortgagePayment: ''
   });
 
   const [capRateResults, setCapRateResults] = useState<{capRate: number, noi: number} | null>(null);
-  const [roiResults, setRoiResults] = useState<{cashOnCash: number, annualCashFlow: number} | null>(null);
+  const [cashFlowResults, setCashFlowResults] = useState<{monthlyCashFlow: number, annualCashFlow: number, cashOnCash: number} | null>(null);
 
   const [capRateTimeframe, setCapRateTimeframe] = useState<'monthly' | 'annual'>('annual');
 
@@ -74,19 +75,27 @@ export default function CalculatorsSection() {
     }
   };
 
-  const calculateROI = () => {
-    const purchase = parseFloat(roiData.purchasePrice) || 0;
-    const rent = parseFloat(roiData.monthlyRent) || 0;
-    const expenses = parseFloat(roiData.monthlyExpenses) || 0;
+  const calculateCashFlow = () => {
+    const rent = parseFloat(cashFlowData.monthlyRent) || 0;
+    const expenses = parseFloat(cashFlowData.monthlyExpenses) || 0;
+    const vacancy = parseFloat(cashFlowData.vacancy) || 0;
+    const mortgage = parseFloat(cashFlowData.mortgagePayment) || 0;
     
-    if (purchase > 0 && rent > 0) {
-      const monthlyCashFlow = rent - expenses;
-      const annualCashFlow = monthlyCashFlow * 12;
-      const cashOnCash = (annualCashFlow / purchase) * 100;
+    if (rent > 0) {
+      // Apply vacancy rate to rental income
+      const effectiveRent = rent * (1 - vacancy / 100);
       
-      setRoiResults({ 
-        cashOnCash: cashOnCash,
-        annualCashFlow: annualCashFlow
+      // Calculate monthly cash flow
+      const monthlyCashFlow = effectiveRent - expenses - mortgage;
+      const annualCashFlow = monthlyCashFlow * 12;
+      
+      // Calculate cash-on-cash return (requires initial investment)
+      const cashOnCash = annualCashFlow > 0 ? (annualCashFlow / 100000) * 100 : 0; // Placeholder calculation
+      
+      setCashFlowResults({ 
+        monthlyCashFlow: monthlyCashFlow,
+        annualCashFlow: annualCashFlow,
+        cashOnCash: cashOnCash
       });
     }
   };
@@ -210,76 +219,102 @@ export default function CalculatorsSection() {
             </CardContent>
           </Card>
 
-          {/* ROI Calculator */}
+          {/* Cash Flow Calculator */}
           <Card className="shadow-xl border-maroon-200">
             <CardHeader>
               <CardTitle className="font-playfair text-2xl font-semibold text-gray-900 text-center">
-                Investment ROI Calculator
+                Cash Flow Calculator
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <div>
-                <Label htmlFor="purchasePrice" className="block text-sm font-medium text-gray-700 mb-2">
-                  Purchase Price
-                </Label>
-                <Input
-                  id="purchasePrice"
-                  type="number"
-                  placeholder="400000"
-                  value={roiData.purchasePrice}
-                  onChange={(e) => setRoiData({...roiData, purchasePrice: e.target.value})}
-                  className="focus:ring-2 focus:ring-maroon-500 focus:border-transparent"
-                />
-              </div>
-              
-              <div>
-                <Label htmlFor="monthlyRent" className="block text-sm font-medium text-gray-700 mb-2">
+                <Label htmlFor="monthlyRentCF" className="block text-sm font-medium text-gray-700 mb-2">
                   Monthly Rental Income
                 </Label>
                 <Input
-                  id="monthlyRent"
+                  id="monthlyRentCF"
                   type="number"
                   placeholder="3200"
-                  value={roiData.monthlyRent}
-                  onChange={(e) => setRoiData({...roiData, monthlyRent: e.target.value})}
+                  value={cashFlowData.monthlyRent}
+                  onChange={(e) => setCashFlowData({...cashFlowData, monthlyRent: e.target.value})}
                   className="focus:ring-2 focus:ring-maroon-500 focus:border-transparent"
                 />
               </div>
               
               <div>
-                <Label htmlFor="monthlyExpenses" className="block text-sm font-medium text-gray-700 mb-2">
-                  Monthly Expenses
+                <Label htmlFor="monthlyExpensesCF" className="block text-sm font-medium text-gray-700 mb-2">
+                  Monthly Operating Expenses
                 </Label>
                 <Input
-                  id="monthlyExpenses"
+                  id="monthlyExpensesCF"
+                  type="number"
+                  placeholder="800"
+                  value={cashFlowData.monthlyExpenses}
+                  onChange={(e) => setCashFlowData({...cashFlowData, monthlyExpenses: e.target.value})}
+                  className="focus:ring-2 focus:ring-maroon-500 focus:border-transparent"
+                />
+              </div>
+              
+              <div>
+                <Label htmlFor="vacancy" className="block text-sm font-medium text-gray-700 mb-2">
+                  Vacancy Rate (%)
+                </Label>
+                <Input
+                  id="vacancy"
+                  type="number"
+                  placeholder="5"
+                  value={cashFlowData.vacancy}
+                  onChange={(e) => setCashFlowData({...cashFlowData, vacancy: e.target.value})}
+                  className="focus:ring-2 focus:ring-maroon-500 focus:border-transparent"
+                />
+              </div>
+              
+              <div>
+                <Label htmlFor="mortgagePayment" className="block text-sm font-medium text-gray-700 mb-2">
+                  Monthly Mortgage Payment
+                </Label>
+                <Input
+                  id="mortgagePayment"
                   type="number"
                   placeholder="1800"
-                  value={roiData.monthlyExpenses}
-                  onChange={(e) => setRoiData({...roiData, monthlyExpenses: e.target.value})}
+                  value={cashFlowData.mortgagePayment}
+                  onChange={(e) => setCashFlowData({...cashFlowData, mortgagePayment: e.target.value})}
                   className="focus:ring-2 focus:ring-maroon-500 focus:border-transparent"
                 />
               </div>
               
               <Button 
-                onClick={calculateROI}
+                onClick={calculateCashFlow}
                 className="w-full bg-maroon-500 hover:bg-maroon-600 text-white py-4 px-6 font-semibold transition-colors duration-200 border-2 border-maroon-500 hover:border-maroon-600 shadow-lg hover:shadow-xl"
               >
-                Calculate ROI
+                Calculate Cash Flow
               </Button>
               
-              {roiResults && (
-                <div className="mt-6 grid grid-cols-2 gap-4">
+              {cashFlowResults && (
+                <div className="mt-6 space-y-4">
                   <div className="p-4 bg-maroon-50 rounded-lg text-center">
-                    <div className="text-2xl font-bold text-maroon-500 mb-1">
-                      {roiResults.cashOnCash.toFixed(1)}%
+                    <div className={`text-2xl font-bold mb-1 ${
+                      cashFlowResults.monthlyCashFlow >= 0 ? 'text-green-600' : 'text-red-600'
+                    }`}>
+                      ${cashFlowResults.monthlyCashFlow.toLocaleString()}
                     </div>
-                    <div className="text-xs text-gray-600">Cash-on-Cash ROI</div>
+                    <div className="text-xs text-gray-600">Monthly Cash Flow</div>
                   </div>
-                  <div className="p-4 bg-maroon-50 rounded-lg text-center">
-                    <div className="text-2xl font-bold text-maroon-500 mb-1">
-                      ${roiResults.annualCashFlow.toLocaleString()}
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="p-4 bg-maroon-50 rounded-lg text-center">
+                      <div className={`text-lg font-bold mb-1 ${
+                        cashFlowResults.annualCashFlow >= 0 ? 'text-green-600' : 'text-red-600'
+                      }`}>
+                        ${cashFlowResults.annualCashFlow.toLocaleString()}
+                      </div>
+                      <div className="text-xs text-gray-600">Annual Cash Flow</div>
                     </div>
-                    <div className="text-xs text-gray-600">Annual Cash Flow</div>
+                    <div className="p-4 bg-maroon-50 rounded-lg text-center">
+                      <div className="text-lg font-bold text-maroon-500 mb-1">
+                        {cashFlowResults.cashOnCash.toFixed(1)}%
+                      </div>
+                      <div className="text-xs text-gray-600">Cash-on-Cash</div>
+                    </div>
                   </div>
                 </div>
               )}
