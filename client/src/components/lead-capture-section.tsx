@@ -1,5 +1,16 @@
 import { useEffect } from "react";
 
+// Add CSS to hide scrollbars in the iframe
+const hideScrollbarStyles = `
+  #inline-g6wc4fsaPX0wbpXQ1DQz::-webkit-scrollbar {
+    display: none;
+  }
+  #inline-g6wc4fsaPX0wbpXQ1DQz {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+`;
+
 export default function LeadCaptureSection() {
   useEffect(() => {
     // Load the Level Play Digital form embed script
@@ -8,11 +19,21 @@ export default function LeadCaptureSection() {
     script.async = true;
     document.head.appendChild(script);
 
+    // Add custom styles to hide scrollbars
+    const style = document.createElement('style');
+    style.textContent = hideScrollbarStyles;
+    document.head.appendChild(style);
+
     return () => {
-      // Cleanup script when component unmounts
+      // Cleanup script and styles when component unmounts
       const existingScript = document.querySelector('script[src="https://api.levelplaydigital.com/js/form_embed.js"]');
       if (existingScript) {
         document.head.removeChild(existingScript);
+      }
+      
+      const existingStyle = document.querySelector('style');
+      if (existingStyle && existingStyle.textContent === hideScrollbarStyles) {
+        document.head.removeChild(existingStyle);
       }
     };
   }, []);
@@ -45,6 +66,11 @@ export default function LeadCaptureSection() {
             data-layout-iframe-id="inline-g6wc4fsaPX0wbpXQ1DQz"
             data-form-id="g6wc4fsaPX0wbpXQ1DQz"
             title="Real Estate Investor Mailing List"
+            style={{
+              overflow: 'hidden',
+              scrollbarWidth: 'none',
+              msOverflowStyle: 'none'
+            }}
           />
           
           <p className="text-sm text-gray-600 mt-4">
