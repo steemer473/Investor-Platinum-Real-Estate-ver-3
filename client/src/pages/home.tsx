@@ -8,8 +8,27 @@ import MarketInsightsSection from "@/components/market-insights-section";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
 import AnimatedCounter from "@/components/animated-counter";
+import { useEffect } from "react";
 
 export default function Home() {
+  // Handle URL parameter scrolling
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const scrollTo = urlParams.get('scrollTo');
+    
+    if (scrollTo === 'contact') {
+      // Clear the URL parameter
+      window.history.replaceState({}, '', '/');
+      
+      // Scroll to contact section after a brief delay to ensure page is loaded
+      setTimeout(() => {
+        const contactSection = document.getElementById('contact');
+        if (contactSection) {
+          contactSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+    }
+  }, []);
   return (
     <div className="min-h-screen">
       <Navigation />

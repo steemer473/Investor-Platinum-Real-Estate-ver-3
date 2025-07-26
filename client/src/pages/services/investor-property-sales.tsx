@@ -6,7 +6,17 @@ import { Check, ArrowRight, Users, Target, Clock, DollarSign } from "lucide-reac
 
 export default function InvestorPropertySales() {
   const scrollToContact = () => {
-    window.location.href = '/#contact';
+    // Use the same navigation function as the footer
+    if (window.location.pathname === '/') {
+      // Already on homepage, just scroll
+      const contactSection = document.getElementById('contact');
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      // Navigate to homepage and scroll to contact
+      window.location.href = '/?scrollTo=contact';
+    }
   };
 
   const benefits = [
