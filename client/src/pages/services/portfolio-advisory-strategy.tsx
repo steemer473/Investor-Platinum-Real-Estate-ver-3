@@ -6,11 +6,8 @@ import { Link } from "wouter";
 import portfolioAdvisoryImage from "@assets/istockphoto-1335050734-612x612_1753502169901.webp";
 
 export default function PortfolioAdvisoryStrategy() {
-  const scrollToContact = () => {
-    const element = document.getElementById('contact');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+  const handleBookingClick = () => {
+    window.open('https://api.levelplaydigital.com/widget/booking/vxe0N1NPwa6Fnc4fbDpO', '_blank');
   };
 
   return (
@@ -39,7 +36,7 @@ export default function PortfolioAdvisoryStrategy() {
                 Personalized portfolio consultations to help make smarter, more profitable decisions with insight-driven guidance on when to buy, sell, exchange, or hold.
               </p>
               <Button 
-                onClick={scrollToContact}
+                onClick={handleBookingClick}
                 className="bg-maroon-500 hover:bg-maroon-600 text-white px-8 py-3 text-lg font-semibold"
               >
                 Schedule Consultation
@@ -139,7 +136,7 @@ export default function PortfolioAdvisoryStrategy() {
       </section>
 
       {/* CTA Section */}
-      <section id="contact" className="py-16 bg-maroon-500">
+      <section className="py-16 bg-maroon-500">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-playfair text-3xl lg:text-4xl font-bold text-white mb-6">
             Ready to Optimize Your Portfolio?
@@ -148,6 +145,7 @@ export default function PortfolioAdvisoryStrategy() {
             Schedule a strategic consultation to maximize your real estate investment returns.
           </p>
           <Button 
+            onClick={handleBookingClick}
             className="bg-white text-maroon-500 hover:bg-gray-100 px-8 py-3 text-lg font-semibold"
           >
             Book Strategy Session
