@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import realEstateStrategyImage from "@assets/istockphoto-1335050734-612x612_1753500807121.webp";
 
 export default function ServicesSection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -75,7 +76,7 @@ export default function ServicesSection() {
       title: "Portfolio Advisory & Strategy",
       subtitle: "Expert Guidance to Grow and Protect Your Wealth",
       description: "Personalized portfolio consultations to help make smarter, more profitable decisions with insight-driven guidance on when to buy, sell, exchange, or hold.",
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
+      image: realEstateStrategyImage,
       features: [
         "Portfolio analysis",
         "Market trend insights",
