@@ -108,9 +108,15 @@ export default function MarketInsightsSection() {
             <div className="flex justify-center">
               <Button 
                 size="lg"
+                onClick={() => {
+                  const contactSection = document.getElementById('contact');
+                  if (contactSection) {
+                    contactSection.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
                 className="bg-maroon-500 hover:bg-maroon-600 text-white px-8 py-4 text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-xl border-2 border-maroon-500 hover:border-maroon-600"
               >
-                Download Your Market Report
+                Book Your Strategy Session
               </Button>
             </div>
           </div>
