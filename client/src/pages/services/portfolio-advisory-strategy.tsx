@@ -3,6 +3,7 @@ import Footer from "@/components/footer";
 import { Button } from "@/components/ui/button";
 import { Check, ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
+import portfolioAdvisoryImage from "@assets/istockphoto-1335050734-612x612_1753502169901.webp";
 
 export default function PortfolioAdvisoryStrategy() {
   const scrollToContact = () => {
@@ -46,8 +47,8 @@ export default function PortfolioAdvisoryStrategy() {
             </div>
             <div className="lg:order-first">
               <img 
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-                alt="Portfolio advisory consultation"
+                src={portfolioAdvisoryImage}
+                alt="Portfolio advisory consultation with real estate technology"
                 className="w-full h-96 object-cover rounded-2xl shadow-2xl"
               />
             </div>
