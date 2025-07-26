@@ -167,14 +167,7 @@ export default function Footer() {
                   Market Insights
                 </button>
               </li>
-              <li>
-                <button 
-                  onClick={() => scrollToSection('home')}
-                  className="hover:text-maroon-300 transition-colors duration-200 text-left"
-                >
-                  Property Alerts
-                </button>
-              </li>
+
               <li>
                 <button 
                   onClick={() => scrollToSectionFromAnyPage('contact')}

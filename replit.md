@@ -149,3 +149,4 @@ The application uses a PostgreSQL database with three main tables:
 - **Service Image Update**: Replaced Portfolio Advisory service placeholder with professional real estate technology image on both services section and dedicated service page
 - **Portfolio Advisory Booking**: Updated both buttons on Portfolio Advisory & Strategy page to redirect to Level Play Digital booking widget (vxe0N1NPwa6Fnc4fbDpO)
 - **Button Contact Redirects**: Updated all service page buttons to redirect to homepage contact section (/#contact) for consistent lead capture behavior
+- **Footer Menu Cleanup**: Removed "Property Alerts" item from Quick Links section in footer
