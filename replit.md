@@ -150,3 +150,4 @@ The application uses a PostgreSQL database with three main tables:
 - **Portfolio Advisory Booking**: Updated both buttons on Portfolio Advisory & Strategy page to redirect to Level Play Digital booking widget (vxe0N1NPwa6Fnc4fbDpO)
 - **Button Contact Redirects**: Updated all service page buttons to redirect to homepage contact section (/#contact) for consistent lead capture behavior
 - **Footer Menu Cleanup**: Removed "Property Alerts" item from Quick Links section in footer
+- **Social Media Integration**: Added working links to footer social media icons - Facebook, LinkedIn, and X (Twitter) with proper external link handling

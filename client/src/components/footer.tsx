@@ -51,27 +51,30 @@ export default function Footer() {
               Your trusted investment advisory team with over 30 years of Georgia market expertise. We guide investors through every step of building wealth through strategic real estate investments.
             </p>
             <div className="flex space-x-4">
-              <Button
-                variant="ghost"
-                size="icon"
+              <a
+                href="https://www.facebook.com/platinumrealestateenterprises/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-maroon-500 transition-colors duration-200 text-gray-300 hover:text-white"
               >
                 <Facebook className="h-5 w-5" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
+              </a>
+              <a
+                href="https://www.linkedin.com/company/273811/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-maroon-500 transition-colors duration-200 text-gray-300 hover:text-white"
               >
                 <Linkedin className="h-5 w-5" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
+              </a>
+              <a
+                href="https://x.com/platinum_real"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-maroon-500 transition-colors duration-200 text-gray-300 hover:text-white"
               >
                 <Twitter className="h-5 w-5" />
-              </Button>
+              </a>
             </div>
           </div>
 
