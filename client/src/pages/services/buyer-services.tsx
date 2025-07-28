@@ -69,7 +69,7 @@ export default function BuyerServices() {
               We help investors find, analyze, and acquire income-producing properties that match long-term goals with insider access and comprehensive analysis.
             </p>
             <Button 
-              onClick={scrollToContact}
+              onClick={() => window.open('https://api.levelplaydigital.com/widget/booking/vxe0N1NPwa6Fnc4fbDpO', '_blank')}
               size="lg"
               className="bg-white text-maroon-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
             >

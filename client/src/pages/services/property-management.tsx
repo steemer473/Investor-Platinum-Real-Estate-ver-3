@@ -45,7 +45,7 @@ export default function PropertyManagement() {
                 Full-service property management designed to protect investments, maximize cash flow, and eliminate day-to-day headaches of being a landlord.
               </p>
               <Button 
-                onClick={scrollToContact}
+                onClick={() => window.open('https://api.levelplaydigital.com/widget/booking/vxe0N1NPwa6Fnc4fbDpO', '_blank')}
                 className="bg-maroon-500 hover:bg-maroon-600 text-white px-8 py-3 text-lg font-semibold"
               >
                 Get Management Quote

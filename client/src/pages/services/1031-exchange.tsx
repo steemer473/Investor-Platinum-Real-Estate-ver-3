@@ -83,7 +83,7 @@ export default function Exchange1031() {
               A 1031 exchange allows you to defer capital gains taxes and reinvest your full equity into a new property, accelerating your wealth-building strategy with expert guidance.
             </p>
             <Button 
-              onClick={scrollToContact}
+              onClick={() => window.open('https://api.levelplaydigital.com/widget/booking/vxe0N1NPwa6Fnc4fbDpO', '_blank')}
               size="lg"
               className="bg-white text-maroon-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
             >
