@@ -47,7 +47,7 @@ export default function ContactSection() {
               data-deactivation-type="neverDeactivate"
               data-deactivation-value=""
               data-form-name="Real Estate Investor Form "
-              data-height="undefined"
+              data-height="480px"
               data-layout-iframe-id="inline-QEyezGBEs2GQ617GFKX4"
               data-form-id="QEyezGBEs2GQ617GFKX4"
               title="Real Estate Investor Form "
