@@ -7,6 +7,9 @@ export default function NotFound() {
   useEffect(() => {
     // Scroll to top when page loads
     window.scrollTo(0, 0);
+    
+    // Set document title for SEO
+    document.title = "404 - Page Not Found | Platinum Real Estate";
   }, []);
 
   return (

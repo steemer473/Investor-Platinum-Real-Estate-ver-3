@@ -78,6 +78,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // 404 endpoint for client-side routing
+  app.post("/api/404", (req, res) => {
+    res.status(404).json({ message: "Page not found" });
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;
