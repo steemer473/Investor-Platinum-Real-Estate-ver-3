@@ -154,3 +154,4 @@ The application uses a PostgreSQL database with three main tables:
 - **Service Page Header Buttons**: Updated all service page header section buttons to redirect to Level Play Digital booking widget (vxe0N1NPwa6Fnc4fbDpO) while maintaining CTA buttons for contact section scrolling
 - **Favicon Integration**: Added Platinum Real Estate "P" logo as website favicon with proper HTML references and browser compatibility
 - **Homepage Booking Integration**: Updated hero section "Book a Private Strategy Session" and market insights "Book Your Strategy Session" buttons to redirect to Level Play Digital booking widget
+- **SEO Canonical URL**: Added canonical link tag pointing to https://investor.platinumrealestate.com/ to establish authoritative domain and improve search engine optimization
