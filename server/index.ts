@@ -6,6 +6,18 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
+// Redirect www to non-www for canonical URL (handles cases where www SSL works)
+app.use((req, res, next) => {
+  const host = req.get('host');
+  if (host && host.includes('www.investor.platinumrealestate.com')) {
+    const protocol = req.get('x-forwarded-proto') || (req.secure ? 'https' : 'http');
+    const redirectUrl = `${protocol}://investor.platinumrealestate.com${req.originalUrl}`;
+    
+    return res.status(301).redirect(redirectUrl);
+  }
+  next();
+});
+
 app.use((req, res, next) => {
   const start = Date.now();
   const path = req.path;
