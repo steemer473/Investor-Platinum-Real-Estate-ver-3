@@ -1,6 +1,7 @@
 import AnimatedCounter from "./animated-counter";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 export default function MarketInsightsSection() {
   const [scrollY, setScrollY] = useState(0);
@@ -108,7 +109,10 @@ export default function MarketInsightsSection() {
             <div className="flex justify-center">
               <Button 
                 size="lg"
-                onClick={() => window.open('https://api.levelplaydigital.com/widget/booking/vxe0N1NPwa6Fnc4fbDpO', '_blank')}
+                onClick={() => {
+                  trackEvent('booking_click', 'engagement', 'market_insights_strategy_session');
+                  window.open('https://api.levelplaydigital.com/widget/booking/vxe0N1NPwa6Fnc4fbDpO', '_blank');
+                }}
                 className="bg-maroon-500 hover:bg-maroon-600 text-white px-8 py-4 text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-xl border-2 border-maroon-500 hover:border-maroon-600"
               >
                 Book Your Strategy Session
