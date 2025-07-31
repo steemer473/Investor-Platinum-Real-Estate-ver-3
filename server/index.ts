@@ -10,16 +10,10 @@ app.use(express.urlencoded({ extended: false }));
 app.use((req, res, next) => {
   const host = req.get('host');
   
-  // Log all requests to see what's reaching our server
-  if (host && host.includes('www')) {
-    console.log(`WWW request received - Host: ${host}, URL: ${req.originalUrl}`);
-  }
-  
   if (host && host.includes('www.investor.platinumrealestate.com')) {
     const protocol = req.get('x-forwarded-proto') || (req.secure ? 'https' : 'http');
     const redirectUrl = `${protocol}://investor.platinumrealestate.com${req.originalUrl}`;
     
-    console.log(`Redirecting ${host} to ${redirectUrl}`);
     return res.status(301).redirect(redirectUrl);
   }
   next();

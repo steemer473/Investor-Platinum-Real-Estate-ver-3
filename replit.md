@@ -157,3 +157,6 @@ The application uses a PostgreSQL database with three main tables:
 - **SEO Canonical URL**: Added canonical link tag pointing to https://investor.platinumrealestate.com/ to establish authoritative domain and improve search engine optimization
 - **404 Status Code Configuration**: Implemented proper 404 HTTP status code responses for invalid routes while maintaining React client-side routing functionality
 - **Google Analytics Integration**: Added Google Analytics 4 tracking with automatic page view tracking, route change detection, and event tracking for key user interactions (booking clicks, navigation)
+- **WWW Redirect Implementation**: Added server-side middleware to redirect www.investor.platinumrealestate.com to canonical non-www domain with 301 status code
+- **Canonical URL Optimization**: Confirmed canonical link tag properly set to https://investor.platinumrealestate.com/ for SEO authority consolidation
+- **DNS Configuration**: Configured Cloudflare DNS with www subdomain pointing to investor.platinumrealestate.com for proper domain resolution
