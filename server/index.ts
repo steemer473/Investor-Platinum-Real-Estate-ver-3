@@ -6,6 +6,19 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
+// Redirect www to non-www for canonical URL
+app.use((req, res, next) => {
+  const host = req.get('host');
+  if (host && host.startsWith('www.')) {
+    const nonWwwHost = host.slice(4); // Remove 'www.'
+    const protocol = req.get('x-forwarded-proto') || (req.secure ? 'https' : 'http');
+    const redirectUrl = `${protocol}://${nonWwwHost}${req.originalUrl}`;
+    
+    return res.status(301).redirect(redirectUrl);
+  }
+  next();
+});
+
 app.use((req, res, next) => {
   const start = Date.now();
   const path = req.path;
